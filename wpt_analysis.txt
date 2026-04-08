@@ -1,0 +1,1363 @@
+====================================================================================================
+LIGHTPANDA WEB PLATFORM TEST (WPT) — COMPREHENSIVE ANALYSIS REPORT
+Data source: out.json
+====================================================================================================
+
+====================================================================================================
+## 1. EXECUTIVE SUMMARY
+====================================================================================================
+
+  Total test suites:           36,857
+  Passing suites:               3,370  (9.1%)
+  Failing suites:              33,487  (90.9%)
+  Crashing suites:                  3  (0.01%)
+  Timed-out suites (>=5s):      9,273  (25.2%)
+  Null-cases suites:              791  (2.1%)
+
+  Total test cases:         1,745,422
+  Passing cases:              280,157  (16.1%)
+  Failing cases:            1,465,265  (83.9%)
+
+  --- Adjusted (excluding 'encoding' category) ---
+  Total cases (no enc):       608,444
+  Passing (no enc):           279,752  (46.0%)
+  Failing (no enc):           328,692  (54.0%)
+
+  NOTE: 'encoding' contains ~1.14M cases (65% of all) focused on legacy multi-byte
+  character encodings. The adjusted rate is more representative of general compat.
+
+====================================================================================================
+## 1b. INFRASTRUCTURE FAILURES — Suites With No Test Cases (cases=null)
+====================================================================================================
+
+  791 suites failed before any test cases could run.
+  These have a suite-level 'message' field indicating the infrastructure error.
+
+  Suite-level error message                                                         Count
+  -------------------------------------------------------------------------------- ------
+  exception "Uncaught" (0:0): ReferenceError: report is not defined
+    at <anonymous>:1:1    468
+  context deadline exceeded                                                           129
+  Cannot find default execution context (-32000)                                      118
+  context canceled                                                                     71
+  encountered an undefined value                                                        2
+  /dom/nodes/MutationObserver-sanity.html: navigate: could not dial "ws://127.0.0.1:9222": read tcp 12      1
+  /html/canvas/element/the-canvas-state/2d.state.saverestore.globalCompositeOperation.html: navigate:       1
+  /html/canvas/element/the-canvas-state/2d.state.saverestore.font.html: navigate: could not dial "ws:/      1
+
+====================================================================================================
+## 2. FAILURE CLASSIFICATION — Not Implemented vs Buggy vs Timeout
+====================================================================================================
+
+  High-level failure breakdown:
+
+    NOT IMPLEMENTED (API/feature missing):        59,189  (4.0%)
+    BUGGY (exists but wrong behavior):         1,320,161  (90.1%)
+    TIMEOUT (test hung or timed out):             12,343  (0.8%)
+    OTHER (promise errors, no message, etc):      73,572  (5.0%)
+
+  Detailed breakdown:
+
+        19,182  (  1.3%)  API/Object Not Defined (not implemented)
+        31,183  (  2.1%)  Method Not A Function (not implemented)
+           446  (  0.0%)  Constructor Missing (not implemented)
+         8,378  (  0.6%)  Missing Property (not implemented)
+     1,223,773  ( 83.5%)  Wrong Value Returned (buggy impl)
+         9,694  (  0.7%)  Assert True Failed (buggy impl)
+        70,386  (  4.8%)  Assert False Failed (buggy impl)
+        10,370  (  0.7%)  Wrong Exception Type (buggy impl)
+         5,938  (  0.4%)  Reached Unexpected Code Path (buggy impl)
+         7,051  (  0.5%)  Test Never Completed (hang/timeout)
+         5,292  (  0.4%)  Explicit Test Timeout
+         9,996  (  0.7%)  Unhandled Promise Rejection
+             1  (  0.0%)  Promise Test Failure
+        27,173  (  1.9%)  No Error Message Provided
+        36,402  (  2.5%)  Other
+
+====================================================================================================
+## 3. MISSING API INVENTORY — APIs/Objects That Don't Exist Yet
+====================================================================================================
+
+  Extracted from 'X is not defined', 'X is not a function', 'X is not a constructor',
+  and 'does not have own property X' error messages.
+
+  API/Object                                     Failures  Affected Categories
+  --------------------------------------------- ---------  ----------------------------------------
+  document.execCommand                             16,117  editing, input-events, inert
+  subtle.importKey                                  2,824  WebCryptoAPI
+  MLGraphBuilder                                    2,734  webnn
+  window.open                                       2,056  html, fetch, worklets
+  RTCPeerConnection                                 1,898  webrtc, webrtc-svc, webrtc-extensions
+  Worker                                            1,592  referrer-policy, workers, content-security-policy
+  WebGL2RenderingContext                            1,262  webgl
+  createImageBitmap                                 1,098  html, imagebitmap-renderingcontext, webmessaging
+  navigator.joinAdInterestGroup                       881  fledge, fenced-frame, private-aggregation
+  URLPattern                                          796  urlpattern
+  indexedDB                                           699  IndexedDB, html, storage
+  window.test_driver_internal.get_computed_label       692  accname, html-aam, svg-aam
+  SharedWorker                                        652  referrer-policy, workers, content-security-policy
+  wrapper.setHTMLUnsafe                               648  shadow-dom
+  OfflineAudioContext                                 543  webaudio, content-security-policy, worklets
+  KeyframeEffect                                      520  web-animations, scroll-animations, css
+  CSS.registerProperty                                467  css
+  MediaSource                                         325  media-source, encrypted-media, fetch
+  ctx.drawImage                                       320  html, fetch, png
+  ScrollTimeline                                      316  scroll-animations, web-animations
+  VideoFrame                                          303  webcodecs, streams, shape-detection
+  BroadcastChannel                                    285  html, webmessaging, content-security-policy
+  host_container.setHTMLUnsafe                        271  shadow-dom
+  popover.showPopover                                 268  html, shadow-dom, css
+  Observable                                          261  dom
+  navigator.storage.getDirectory                      227  fs, file-system-access, fenced-frame
+  MediaRecorder                                       210  mediacapture-record
+  utils.window.focus                                  204  editing
+  builder                                             202  webnn
+  DecompressionStream                                 200  compression
+  ctx.createPattern                                   196  html
+  self.open                                           196  url
+  cookieStore                                         186  cookiestore
+  PaymentRequest                                      186  payment-request, secure-payment-confirmation, payment-handler
+  sharedStorage                                       181  shared-storage, fenced-frame, private-aggregation
+  XSLTProcessor                                       177  xml
+  FencedFrameConfig                                   168  fenced-frame
+  ctx.measureText                                     168  html
+  scroller.scrollTo                                   167  css, dom
+  rootSVGElement.pauseAnimations                      163  svg, css
+  trustedTypes                                        162  trusted-types
+  navigator.requestMediaKeySystemAccess               161  encrypted-media, permissions-policy, feature-policy
+  WebAssembly.instantiateStreaming                    155  wasm
+  AudioContext                                        149  webaudio, html, mst-content-hint
+  context                                             146  webaudio, webnn
+  WebSocketStream                                     146  websockets
+  Origin                                              145  html
+  VideoEncoder                                        145  webcodecs
+  CompressionStream                                   134  compression
+  DOMMatrixReadOnly                                   130  css
+  FormControlRange                                    129  dom
+  WebTransport                                        128  webtransport, content-security-policy, infrastructure
+  DOMMatrix                                           128  css
+  Sanitizer                                           127  sanitizer-api, html
+  el.setRangeText                                     114  html
+  div.setHTML                                         113  sanitizer-api
+  XPathResult                                         109  domxpath, dom
+  caches                                              102  html, fetch, fenced-frame
+  ctx.roundRect                                        91  html
+  link.relList.supports                                90  preload
+  DOMPoint                                             89  css, html, svg
+  EventSource                                          86  eventsource, html, fetch
+  open                                                 86  fetch, html
+  client.overrideMimeType                              86  xhr
+  DOMQuad                                              85  css
+  encoder.encodeInto                                   84  encoding
+  div.computedStyleMap                                 83  css
+  DataTransfer                                         82  FileAPI, html, clipboard-apis
+  SVGFEBlendElement                                    80  css
+  MathMLElement                                        77  mathml, css
+  CSSPositionTryDescriptors                            76  css
+  AudioEncoder                                         73  webcodecs
+  AudioBufferSourceNode                                72  webaudio
+  fetchLater                                           71  fetch
+  CSSUnitValue                                         67  css
+  PannerNode                                           67  webaudio
+  ClipboardItem                                        66  clipboard-apis
+  img.decode                                           66  html, resource-timing
+  RTCIceCandidate                                      66  webrtc
+  ImageDecoder                                         64  webcodecs
+  LanguageModel                                        62  ai
+  ctx.createLinearGradient                             62  html
+  SpeechRecognition                                    62  speech-api
+  AnimationEvent                                       59  css, dom
+  ctx.reset                                            58  html
+  dialog.showModal                                     57  html, css, dom
+  element.setRangeText                                 56  html
+  TransitionEvent                                      55  css
+  AnalyserNode                                         54  webaudio
+  AudioDecoder                                         54  webcodecs
+  input.stepUp                                         53  html
+  IDBKeyRange                                          52  IndexedDB
+  SpeechSynthesisUtterance                             52  speech-api
+  document.getAnimations                               51  css, web-animations, scroll-animations
+  createFlowingVideoStream                             51  mediacapture-record
+  VideoDecoder                                         48  webcodecs
+  RTCRtpSender                                         48  webrtc, webrtc-encoded-transform
+  XRSession                                            48  webxr
+  CloseWatcher                                         47  close-watcher
+  CSSFontFaceDescriptors                               47  css
+
+  Total distinct missing APIs/objects: 1386
+
+====================================================================================================
+## 4. IMPLEMENTATION MATURITY BY CATEGORY
+====================================================================================================
+
+  Suites classified as:
+    FULL = all cases pass | PART = some pass | ZERO = none pass | T/O = timed out | NULL = no cases
+
+  Category                       Suites   FULL   PART   ZERO    T/O  NULL      Cases  Pass%
+  ------------------------------ ------ ------ ------ ------ ------ -----  --------- ------
+  encoding                        1,427      5     38  1,384     93     3  1,136,978   0.0%
+  editing                           692      0    165    527    388    10    109,522   6.9%
+  css                             6,864    853    693  5,318    598    22    153,635  48.5%
+  html                            8,085    992    599  6,494  2,219   155     84,642  55.9%
+  WebCryptoAPI                      263      2     33    228    144     0     20,260  14.3%
+  referrer-policy                 1,390     80    159  1,151    806     0      8,469   7.2%
+  url                                78      4     37     37     30     5      9,095  18.6%
+  dom                               690    195     87    408    111    62     21,333  74.5%
+  fetch                             866     38    117    711    401     8      6,083  19.9%
+  webnn                             737      1      4    732    113     0      4,239   5.6%
+  svg                               576     16      9    551     39   198      3,509  17.6%
+  content-security-policy           848     93    302    453    304     6      3,909  36.6%
+  webrtc                            218      1      3    214      8     0      2,179   1.0%
+  webgl                               8      2      1      5      1     0      2,108   0.6%
+  webaudio                          268      0    108    160     28     1      2,648  26.8%
+  IndexedDB                         813      1      3    809    416     0      1,835   0.9%
+  service-workers                   322      0      6    316     41     0      1,857   2.3%
+  streams                           714      8     37    669    301     0      2,097  15.8%
+  mathml                            172      6     10    156     86    83      2,065  15.3%
+  scroll-animations                 190      0     23    167      8     0      2,063  16.0%
+  input-events                       33      0      3     30      8     0      1,762   4.0%
+  shadow-dom                        230     44     23    163     26     3      2,037  19.9%
+  web-animations                    133      0     19    114     15     0      1,669   7.4%
+  custom-elements                   177     13     42    122      8     7      3,896  61.5%
+  websockets                        773    190      3    580    239     9      1,617  19.3%
+  mimesniff                           6      0      2      4      2     0      1,985  43.1%
+  webcodecs                         230      1      4    225    111     0      1,124   0.4%
+  webxr                             161      0     13    148     10     0      1,219  10.0%
+  cookies                            82      6     10     66     20     0      1,132   6.5%
+  xhr                               422     66     45    311    148     5      1,575  33.3%
+  wasm                              964    279     29    656    279    83     83,490  98.8%
+  resource-timing                   143      8      6    129     66     2        973   3.4%
+  fledge                            189      2      0    187     27     0        894   0.2%
+  upgrade-insecure-requests         197     31      0    166     90     0      1,000  15.4%
+  trusted-types                     232     10     14    208    146     5        885   6.1%
+  urlpattern                         25      0      5     20     12     0        819   0.6%
+  preload                            75     10      5     60     36     7        821   4.6%
+  pointerevents                     253      1     10    242    110     0        922  27.3%
+  workers                           331      2      4    325    105     0        672   3.3%
+  selection                         114     43     18     53     18     3     23,742  97.5%
+  permissions-policy                106      0      2    104     27     0        590   3.9%
+  wai-aria                           29      0      1     28      0     0        529   1.7%
+  media-source                       85      1      1     83      4     0        526   1.5%
+  FileAPI                            96     11     20     65     46     0        864  42.9%
+  accname                            19      0      0     19      0     0        481   0.0%
+  compression                       165      0      1    164     65     0        484   0.8%
+  feature-policy                     49      0      1     48     12     0        475   0.2%
+  speculation-rules                 453      0      0    453      2     0        459   0.0%
+  fenced-frame                      207      3      3    201      7     3        465   2.2%
+  webusb                             49      1      2     46     20     0        458   8.3%
+  navigation-api                    456     41      2    413     95    51        465  11.2%
+  mediacapture-record               119      0      1    118      1     0        402   0.5%
+  mixed-content                     163      0    134     29     25     0        958  59.4%
+  cors                               27      1     10     16      4     0        404   7.4%
+  bluetooth                         155      1      2    152      1     0        378   6.3%
+  sanitizer-api                      17      0      4     13      0     0        362   3.0%
+  mediacapture-streams               57      3      2     52      7     0        365   6.0%
+  ai                                 68      0      1     67     34     0        309   0.3%
+  uievents                           64      5      4     55     36     0        448  31.9%
+  cookiestore                        74      0      2     72      6     0        311   7.4%
+  fs                                 62      0      1     61     31     0        291   1.7%
+  html-aam                           14      0      0     14      0     0        286   0.0%
+  speech-api                         16      0      3     13      1     0        302   6.0%
+  domparsing                         31      5     13     13      4     5        452  40.5%
+  webidl                             96     10     18     68     27     1        547  51.9%
+  encrypted-media                    99      0      1     98     28     0        286   8.7%
+  webtransport                       60      0      1     59     27     0        258   0.4%
+  worklets                           22      0      0     22      4     0        250   0.0%
+  subresource-integrity              35      2     18     15     15     0        387  35.7%
+  clipboard-apis                     56      1      3     52     32     0        238   6.7%
+  payment-request                    33      2      2     29      2     0        219   2.3%
+  webvtt                             71      0      4     67      1     0        234   9.8%
+  shared-storage                     90      3      5     82     32     0        223   6.7%
+  web-locks                          81      1      1     79     32     0        215   8.4%
+  navigation-timing                  56     11      7     38     31     2        399  52.9%
+  xml                                 6      0      1      5      4     0        191   3.1%
+  infrastructure                    125     17      5    103     38     1        225  18.7%
+  fedcm                              79      0      0     79      2     0        176   0.0%
+  webrtc-encoded-transform           37      1      1     35      0     0        199  11.6%
+  screen-capture                     15      1      1     13     12     0        185   7.6%
+  web-nfc                            11      1      1      9      0     0        173   1.7%
+  client-hints                      131     13     22     96     17     0        215  21.9%
+  webmessaging                      160     41      8    111     56     2        256  34.4%
+  scroll-to-text-fragment            22      0      1     21     11     4        177   6.2%
+  webauthn                           53      1      1     51      0     0        218  28.0%
+  notifications                      28      0      1     27      4     0        160   4.4%
+  intersection-observer             116     11      8     97      8     0        195  24.6%
+  accelerometer                      12      1      1     10      4     0        150   3.3%
+  webstorage                         51      8      9     34     20     0      1,288  89.0%
+  storage                            56      3      2     51     28     0        186  24.7%
+  eventsource                        99      0      0     99     37     0        138   0.0%
+  scheduler                         114      1      0    113     60     0        140   1.4%
+  x-frame-options                     6      1      5      0      3     0        157  14.0%
+  touch-events                       12      1      3      8      3     0        167  21.6%
+  domxpath                           32      0      2     30      2     0        128   1.6%
+  media-capabilities                 12      0      1     11      5     0        148  14.9%
+  event-timing                       72      1      2     69      3     0        140  12.1%
+  user-timing                        62     21     10     31     26     0        630  80.6%
+  orientation-event                  25      0      2     23      0     0        136  11.8%
+  layout-instability                 82      0      1     81      2     0        117   1.7%
+  shape-detection                    27      0      1     26     11     0        114   1.8%
+  file-system-access                 10      0      1      9      5     0        127  12.6%
+  fullscreen                         77      1      1     75     54     0        220  49.5%
+  mediacapture-image                 23      0      5     18      0     0        164  32.3%
+  mediasession                        8      0      4      4      0     0        129  16.3%
+  magnetometer                       10      1      1      8      2     0        111   3.6%
+  compute-pressure                   45      0      2     43     37     0        107   1.9%
+  compat                             12      4      3      5      0     0        137  24.1%
+  webvr                               7      0      2      5      3     0        138  24.6%
+  orientation-sensor                 16      1      1     14      4     0        107   3.7%
+  soft-navigation-heuristics         76      0      1     75     13     3        102   1.0%
+  presentation-api                   13      0      1     12      0     0        115  13.9%
+  credential-management              12      1      1     10      5     0        128  25.0%
+  geolocation                        20      3      1     16      0     0        123  22.8%
+  signed-exchange                    60      0      0     60     50     0         94   0.0%
+  largest-contentful-paint           67      0      1     66      7     0         98   6.1%
+  close-watcher                      65      0      0     65     22     0         89   0.0%
+  background-fetch                   14      0      1     13      2     0         96   9.4%
+  performance-timeline               75     14      5     56     28     0        154  43.5%
+  digital-credentials                17      1      0     16     12     0         85   1.2%
+  inert                              26      1      3     22      8     0        101  17.8%
+  quirks                             17     11      2      4      0     0      6,982  98.9%
+  console                            51      3      2     46     19     0         95  17.9%
+  webmidi                             1      0      1      0      0     0         89  13.5%
+  connection-allowlist               14      3      4      7      6     0         92  18.5%
+  encoding-detection                 75      0      0     75     31     0         75   0.0%
+  beacon                             16      0      2     14      1     0         88  15.9%
+  gamepad                             5      0      2      3      1     0        115  35.7%
+  paint-timing                       54      0      1     53      6     0         72   2.8%
+  push-api                           12      0      1     11      4     0         87  19.5%
+  geolocation-sensor                 11      1      1      9      2     0         70   4.3%
+  webhid                              6      1      1      4      2     0         89  24.7%
+  webrtc-svc                          5      0      0      5      0     0         67   0.0%
+  storage-access-api                 40      0      2     38     29     0         75  12.0%
+  import-maps                        57     16      7     34     19     0        104  39.4%
+  serial                             11      0      1     10      4     0         83  25.3%
+  idle-detection                     12      0      1     11      1     0         62   1.6%
+  screen-wake-lock                   18      1      1     16      4     0         73  17.8%
+  secure-payment-confirmation        20      1      0     19      0     0         63   4.8%
+  resize-observer                    16      0      6     10      9     1         83  31.3%
+  webrtc-extensions                   8      0      0      8      0     0         57   0.0%
+  device-bound-session-credentials     27      1      0     26     24     0         56   1.8%
+  longtask-timing                    21      0      1     20      1     0         56   1.8%
+  reporting                          25      0      1     24      6     0         57   3.5%
+  svg-aam                             7      0      0      7      0     0         54   0.0%
+  element-timing                     52      0      1     51      0     0         55   5.5%
+  animation-worklet                  24      0      1     23      2     0         59  13.6%
+  battery-status                     17      0      2     15      2     0         65  21.5%
+  gyroscope                          10      1      1      8      2     0         54   5.6%
+  entries-api                         1      0      1      0      0     0         68  26.5%
+  private-aggregation                12      0      1     11      0     0         54   7.4%
+  web-share                          14      2      2     10      5     0         65  24.6%
+  clear-site-data                    13      0      1     12      5     0         49   2.0%
+  screen-orientation                 15      0      2     13     12     0         64  25.0%
+  ambient-light                      10      1      1      8      2     0         50   6.0%
+  webrtc-identity                     4      0      1      3      0     0         68  30.9%
+  focus                              39      4      0     35     26     0         50   8.0%
+  generic-sensor                      3      0      1      2      0     0         46   4.3%
+  mediacapture-extensions             5      0      0      5      1     0         41   0.0%
+  mediacapture-insertable-streams     17      0      0     17      5     0         41   0.0%
+  js                                 35     14      1     20     10     0        152  73.7%
+  document-picture-in-picture        22      1      0     21     18     0         40   2.5%
+  dpub-aam                            1      0      0      1      0     0         39   0.0%
+  mediacapture-fromelement           11      0      4      7      0     0         62  37.1%
+  font-access                        12      0      0     12      4     0         38   0.0%
+  webrtc-stats                        8      1      0      7      0     0         39   5.1%
+  browsing-topics                    13      2      2      9      5     0         42  16.7%
+  long-animation-frame               35      0      0     35      2     0         35   0.0%
+  remote-playback                     9      0      1      8      0     0         47  25.5%
+  js-self-profiling                  17      0      2     15      0     0         35   5.7%
+  secure-contexts                     8      0      2      6      8     0         36   8.3%
+  payment-handler                    13      2      1     10      4     0         44  27.3%
+  ua-client-hints                     4      0      1      3      2     0         49  34.7%
+  web-bundle                         28      0      1     27      3     0         32   3.1%
+  netinfo                             3      0      1      2      1     0         46  37.0%
+  pointerlock                        13      0      1     12      8     0         61  52.5%
+  audio-output                       10      1      1      8      5     0         45  37.8%
+  content-index                       5      0      1      4      2     0         35  20.0%
+  is-input-pending                   12      0      1     11      0     0         41  31.7%
+  picture-in-picture                 13      0      1     12     10     0         29   3.4%
+  virtual-keyboard                    3      0      2      1      0     0         43  34.9%
+  hr-time                            19      1      3     15      5     0         58  53.4%
+  permissions                        13      2      2      9      3     0         86  68.6%
+  forced-colors-mode                 13      3      0     10      0     0         37  29.7%
+  periodic-background-sync            3      0      1      2      1     0         36  27.8%
+  attribution-reporting              24      0      0     24      5     0         24   0.0%
+  captured-mouse-events               4      0      1      3      0     0         26   7.7%
+  keyboard-lock                       7      0      2      5      2     0         38  36.8%
+  keyboard-map                        8      0      2      6      4     0         27  14.8%
+  top-level-storage-access-api        3      0      1      2      2     0         24   4.2%
+  parakeet                            3      0      1      2      0     0         35  37.1%
+  subapps                             8      1      0      7      2     0         23   4.3%
+  video-rvfc                          8      0      1      7      1     0         34  35.3%
+  imagebitmap-renderingcontext       14      0      0     14      0     0         20   0.0%
+  webrtc-ice                          1      0      0      1      0     0         20   0.0%
+  container-timing                   19      0      0     19      0     0         19   0.0%
+  media-playback-quality              1      0      1      0      0     0         30  36.7%
+  requestidlecallback                20     11      1      8      2     0         58  67.2%
+  mst-content-hint                    4      0      1      3      0     0         23  21.7%
+  old-tests                          15      9      1      5      1     0         35  48.6%
+  badging                             6      0      1      5      3     0         34  50.0%
+  device-posture                      5      0      1      4      0     0         31  45.2%
+  document-policy                    10      0      3      7      1     0         19  15.8%
+  measure-memory                     16      0      1     15      1     0         20  20.0%
+  merchant-validation                 4      1      0      3      0     0         17   5.9%
+  proximity                           4      1      1      2      2     0         19  15.8%
+  visual-viewport                    18      8      1      9      0     0         34  55.9%
+  delegated-ink                       5      0      0      5      1     0         14   0.0%
+  loading                            51      1      0     50      1    38         15   6.7%
+  input-device-capabilities           1      0      1      0      0     0         22  40.9%
+  vibration                           4      0      1      3      1     0         26  50.0%
+  network-error-logging              12      0      0     12      4     0         12   0.0%
+  page-visibility                    11      3      1      7      3     0         38  68.4%
+  background-sync                     2      0      1      1      1     0         18  44.4%
+  page-lifecycle                      5      0      1      4      3     0         23  56.5%
+  server-timing                      10      0      1      9      8     0         11   9.1%
+  contacts                            1      0      0      1      0     0          9   0.0%
+  eyedropper                          2      0      1      1      0     0         11  18.2%
+  managed                             2      0      0      2      0     0          9   0.0%
+  screen-details                      3      0      0      3      0     0          9   0.0%
+  trust-tokens                        3      0      2      1      0     0         15  40.0%
+  webrtc-priority                     2      0      0      2      0     0          9   0.0%
+  autoplay-policy-detection           3      0      1      2      1     0         22  63.6%
+  core-aam                            1      0      0      1      0     0          8   0.0%
+  html-media-capture                  2      0      1      1      0     0         22  63.6%
+  gpc                                 7      0      1      6      2     0         25  72.0%
+  shared-storage-selecturl-limit      7      0      0      7      2     0          7   0.0%
+  web-otp                             1      0      1      0      0     0         13  46.2%
+  https-upgrades                      6      0      0      6      6     0          6   0.0%
+  mediacapture-region                 1      0      0      1      0     0          6   0.0%
+  payment-method-basic-card           4      0      0      4      2     0          6   0.0%
+  direct-sockets                      3      0      0      3      0     0          5   0.0%
+  mediacapture-handle                 1      0      0      1      0     0          5   0.0%
+  installedapp                        2      0      1      1      0     0         18  77.8%
+  payment-method-id                   1      0      0      1      0     0          4   0.0%
+  permissions-request                 2      0      1      1      1     0          8  50.0%
+  permissions-revoke                  2      0      1      1      1     0          8  50.0%
+  window-management                   4      0      0      4      0     0          4   0.0%
+  device-memory                       4      1      1      2      2     0         22  86.4%
+  graphics-aria                       1      0      0      1      0     0          3   0.0%
+  png                                 3      0      0      3      0     0          3   0.0%
+  savedata                            2      0      1      1      1     0          6  50.0%
+  viewport-segments                   3      0      0      3      0     0          3   0.0%
+  contenteditable                     1      0      0      1      0     0          2   0.0%
+  nav-tracking-mitigations            2      0      0      2      2     0          2   0.0%
+  private-click-measurement           1      0      1      0      0     0         16  87.5%
+  apng                                1      0      0      1      0     0          1   0.0%
+  content-dpr                         1      0      0      1      0     0          1   0.0%
+  cpu-performance                     1      0      0      1      0     0          1   0.0%
+  density-size-correction             2      0      0      2      0     1          1   0.0%
+  deprecation-reporting               2      1      0      1      1     0          3  66.7%
+  hsts                                1      0      0      1      1     0          1   0.0%
+  intervention-reporting              2      1      0      1      1     0          3  66.7%
+  timing-entrytypes-registry          3      2      0      1      1     0          5  80.0%
+  viewport                            1      0      0      1      0     0          1   0.0%
+  web-extensions                      1      0      0      1      1     0          1   0.0%
+  webdriver                           1      0      1      0      0     0         14  92.9%
+  acid                                1      0      0      1      0     1          0   0.0%
+  accessibility                       1      0      0      1      0     1          0   0.0%
+  ecmascript                          2      2      0      0      0     0         21 100.0%
+
+====================================================================================================
+## 5. MODERN WEB APP READINESS SCORECARD
+====================================================================================================
+
+  Weighted assessment of APIs needed for a modern web application.
+  Weight: 5=essential, 4=important, 3=expected, 2=common, 1=nice-to-have
+
+  Area                            Wt    Cases     Pass  Pass%   WtScore  Status
+  ------------------------------ --- -------- -------- ------  --------  ------------
+
+  --- Content & Editing ---
+  Editing APIs                     3  109,522    7,516   6.9%   0.21/3   CRITICAL
+  Sanitizer API                    2      362       11   3.0%   0.06/2   CRITICAL
+
+  --- Core Platform ---
+  DOM APIs                         5   21,333   15,885  74.5%   3.72/5   PARTIAL
+  HTML Spec                        5   84,642   47,278  55.9%   2.79/5   PARTIAL
+  CSS                              5  153,635   74,528  48.5%   2.43/5   POOR
+  ECMAScript                       5       21       21 100.0%   5.00/5   EXCELLENT
+  URL Parsing                      4    9,095    1,689  18.6%   0.74/4   CRITICAL
+  Text Encoding                    3 1,136,978      405   0.0%   0.00/3   CRITICAL
+  WebIDL                           3      547      284  51.9%   1.56/3   PARTIAL
+  DOM Parsing                      3      452      183  40.5%   1.21/3   POOR
+  JS Builtins                      3      152      112  73.7%   2.21/3   PARTIAL
+  Quirks Mode                      2    6,982    6,903  98.9%   1.98/2   EXCELLENT
+  DOM XPath                        1      128        2   1.6%   0.02/1   CRITICAL
+
+  --- Crypto ---
+  Web Crypto                       3   20,260    2,896  14.3%   0.43/3   CRITICAL
+
+  --- DOM Observation ---
+  Resize Observer                  4       83       26  31.3%   1.25/4   POOR
+  Intersection Observer            4      195       48  24.6%   0.98/4   CRITICAL
+
+  --- Media ---
+  WebRTC                           3    2,179       22   1.0%   0.03/3   CRITICAL
+  Web Audio                        2    2,648      710  26.8%   0.54/2   POOR
+  Media Source                     2      526        8   1.5%   0.03/2   CRITICAL
+  WebCodecs                        2    1,124        5   0.4%   0.01/2   CRITICAL
+  WebVTT                           1      234       23   9.8%   0.10/1   CRITICAL
+
+  --- Modern APIs ---
+  WebAssembly                      4   83,490   82,470  98.8%   3.95/4   EXCELLENT
+  Web Locks                        3      215       18   8.4%   0.25/3   CRITICAL
+  Import Maps                      3      104       41  39.4%   1.18/3   POOR
+  Permissions API                  3       86       59  68.6%   2.06/3   PARTIAL
+  Notifications                    2      160        7   4.4%   0.09/2   CRITICAL
+  MIME Sniffing                    2    1,985      855  43.1%   0.86/2   POOR
+  requestIdleCallback              2       58       39  67.2%   1.34/2   PARTIAL
+  Page Visibility                  2       38       26  68.4%   1.37/2   PARTIAL
+  Inert Attribute                  2      101       18  17.8%   0.36/2   CRITICAL
+  Close Watcher                    2       89        0   0.0%   0.00/2   MISSING
+  Scheduler API                    2      140        2   1.4%   0.03/2   CRITICAL
+
+  --- Navigation & Messaging ---
+  Web Messaging                    4      256       88  34.4%   1.38/4   POOR
+  Navigation API                   3      465       52  11.2%   0.34/3   CRITICAL
+
+  --- Networking ---
+  Fetch API                        5    6,083    1,211  19.9%   1.00/5   CRITICAL
+  CORS                             5      404       30   7.4%   0.37/5   CRITICAL
+  XMLHttpRequest                   4    1,575      525  33.3%   1.33/4   POOR
+  WebSockets                       4    1,617      312  19.3%   0.77/4   CRITICAL
+  EventSource/SSE                  3      138        0   0.0%   0.00/3   MISSING
+  Beacon API                       2       88       14  15.9%   0.32/2   CRITICAL
+  WebTransport                     2      258        1   0.4%   0.01/2   CRITICAL
+
+  --- Performance APIs ---
+  Perf Timeline                    3      154       67  43.5%   1.31/3   POOR
+  Navigation Timing                3      399      211  52.9%   1.59/3   PARTIAL
+  Resource Timing                  3      973       33   3.4%   0.10/3   CRITICAL
+  User Timing                      2      630      508  80.6%   1.61/2   GOOD
+  Paint Timing                     2       72        2   2.8%   0.06/2   CRITICAL
+  LCP                              2       98        6   6.1%   0.12/2   CRITICAL
+  Event Timing                     2      140       17  12.1%   0.24/2   CRITICAL
+  Layout Instability               2      117        2   1.7%   0.03/2   CRITICAL
+  High-Res Time                    2       58       31  53.4%   1.07/2   PARTIAL
+  Long Anim Frame                  1       35        0   0.0%   0.00/1   MISSING
+
+  --- Rendering & Graphics ---
+  Web Animations                   4    1,669      123   7.4%   0.29/4   CRITICAL
+  WebGL                            3    2,108       13   0.6%   0.02/3   CRITICAL
+  SVG                              3    3,509      618  17.6%   0.53/3   CRITICAL
+  Fullscreen API                   3      220      109  49.5%   1.49/3   POOR
+  MathML                           1    2,065      315  15.3%   0.15/1   CRITICAL
+
+  --- Scrolling & Layout ---
+  Scroll Animations                2    2,063      331  16.0%   0.32/2   CRITICAL
+  Scroll-to-Text                   1      177       11   6.2%   0.06/1   CRITICAL
+
+  --- Security & Policy ---
+  CSP                              5    3,909    1,430  36.6%   1.83/5   POOR
+  Referrer Policy                  4    8,469      611   7.2%   0.29/4   CRITICAL
+  Mixed Content                    4      958      569  59.4%   2.38/4   PARTIAL
+  Permissions Policy               3      590       23   3.9%   0.12/3   CRITICAL
+  Trusted Types                    3      885       54   6.1%   0.18/3   CRITICAL
+  Upgrade Insecure                 3    1,000      154  15.4%   0.46/3   CRITICAL
+  SRI                              3      387      138  35.7%   1.07/3   POOR
+  X-Frame-Options                  3      157       22  14.0%   0.42/3   CRITICAL
+  Secure Contexts                  2       36        3   8.3%   0.17/2   CRITICAL
+
+  --- Storage & Data ---
+  Web Storage                      5    1,288    1,146  89.0%   4.45/5   GOOD
+  Cookies                          5    1,132       74   6.5%   0.33/5   CRITICAL
+  IndexedDB                        4    1,835       16   0.9%   0.03/4   CRITICAL
+  Storage API                      3      186       46  24.7%   0.74/3   CRITICAL
+  Cookie Store API                 2      311       23   7.4%   0.15/2   CRITICAL
+  File System API                  2      291        5   1.7%   0.03/2   CRITICAL
+
+  --- Streams & Files ---
+  Streams API                      4    2,097      332  15.8%   0.63/4   CRITICAL
+  File API                         4      864      371  42.9%   1.72/4   POOR
+  Compression API                  2      484        4   0.8%   0.02/2   CRITICAL
+
+  --- User Input ---
+  Pointer Events                   4      922      252  27.3%   1.09/4   POOR
+  UI Events                        4      448      143  31.9%   1.28/4   POOR
+  Touch Events                     3      167       36  21.6%   0.65/3   CRITICAL
+  Input Events                     3    1,762       71   4.0%   0.12/3   CRITICAL
+  Selection API                    3   23,742   23,145  97.5%   2.92/3   EXCELLENT
+  Clipboard APIs                   3      238       16   6.7%   0.20/3   CRITICAL
+  Focus API                        2       50        4   8.0%   0.16/2   CRITICAL
+
+  --- Web Components ---
+  Custom Elements                  4    3,896    2,395  61.5%   2.46/4   PARTIAL
+  Shadow DOM                       4    2,037      406  19.9%   0.80/4   CRITICAL
+
+  --- Workers & Threading ---
+  Web Workers                      5      672       22   3.3%   0.16/5   CRITICAL
+  Service Workers                  4    1,857       42   2.3%   0.09/4   CRITICAL
+  Worklets                         2      250        0   0.0%   0.00/2   MISSING
+
+  --- GROUP SUMMARY ---
+
+  Workers & Threading              0.25 / 11      (  2.3%)
+  Content & Editing                0.27 / 5       (  5.3%)
+  Media                            0.70 / 10      (  7.0%)
+  Scrolling & Layout               0.38 / 3       ( 12.8%)
+  Crypto                           0.43 / 3       ( 14.3%)
+  Networking                       3.80 / 25      ( 15.2%)
+  Rendering & Graphics             2.48 / 14      ( 17.7%)
+  Security & Policy                6.91 / 30      ( 23.0%)
+  Streams & Files                  2.37 / 10      ( 23.7%)
+  Navigation & Messaging           1.71 / 7       ( 24.4%)
+  Storage & Data                   5.73 / 21      ( 27.3%)
+  Performance APIs                 6.13 / 22      ( 27.9%)
+  DOM Observation                  2.24 / 8       ( 28.0%)
+  User Input                       6.42 / 22      ( 29.2%)
+  Web Components                   3.26 / 8       ( 40.7%)
+  Modern APIs                     11.49 / 27      ( 42.6%)
+  Core Platform                   21.66 / 39      ( 55.5%)
+
+  OVERALL READINESS               76.24 / 265     ( 28.8%)
+
+====================================================================================================
+## 6. CSS SUB-SPECIFICATION BREAKDOWN (all 80 subcategories)
+====================================================================================================
+
+  Every CSS sub-spec found in the data, sorted by number of failing cases:
+
+  CSS Sub-spec                                     Cases     Pass     Fail  Pass%
+  --------------------------------------------- -------- -------- -------- ------
+  css/css-grid                                     9,649    2,498    7,151  25.9%
+  css/css-color                                    7,327    1,523    5,804  20.8%
+  css/css-anchor-position                         13,557    7,804    5,753  57.6%
+  css/css-shapes                                   5,946    1,893    4,053  31.8%
+  css/css-align                                    5,205    1,392    3,813  26.7%
+  css/selectors                                    4,620      905    3,715  19.6%
+  css/css-flexbox                                  4,494      844    3,650  18.8%
+  css/css-values                                   7,775    4,737    3,038  60.9%
+  css/cssom                                        3,930      952    2,978  24.2%
+  css/css-fonts                                    7,298    4,678    2,620  64.1%
+  css/css-images                                   3,553    1,041    2,512  29.3%
+  css/css-transitions                              3,291      784    2,507  23.8%
+  css/css-text                                     4,475    1,993    2,482  44.5%
+  css/css-conditional                              2,863      635    2,228  22.2%
+  css/css-sizing                                   5,754    3,603    2,151  62.6%
+  css/cssom-view                                   2,216      597    1,619  26.9%
+  css/css-typed-om                                 1,299       39    1,260   3.0%
+  css/css-view-transitions                         1,270       38    1,232   3.0%
+  css/css-gaps                                     3,773    2,663    1,110  70.6%
+  css/css-logical                                  1,442      341    1,101  23.6%
+  css/CSS2                                         2,501    1,436    1,065  57.4%
+  css/geometry                                       946       39      907   4.1%
+  css/css-backgrounds                              6,127    5,261      866  85.9%
+  css/css-animations                               1,295      444      851  34.3%
+  css/mediaqueries                                 1,159      313      846  27.0%
+  css/css-overflow                                 1,009      202      807  20.0%
+  css/css-properties-values-api                      802       33      769   4.1%
+  css/css-cascade                                    775       50      725   6.5%
+  css/filter-effects                               2,937    2,221      716  75.6%
+  css/css-ui                                       1,886    1,197      689  63.5%
+  css/css-tables                                     916      236      680  25.8%
+  css/css-scroll-snap                                784      132      652  16.8%
+  css/css-transforms                               5,445    4,813      632  88.4%
+  css/css-borders                                  1,414      823      591  58.2%
+  css/css-inline                                     850      299      551  35.2%
+  css/css-pseudo                                     565       61      504  10.8%
+  css/css-masking                                  6,314    5,904      410  93.5%
+  css/css-display                                    536      128      408  23.9%
+  css/css-variables                                  514      120      394  23.3%
+  css/css-box                                      1,113      738      375  66.3%
+  css/css-position                                 1,426    1,075      351  75.4%
+  css/css-shadow                                     362       18      344   5.0%
+  css/css-writing-modes                              386       43      343  11.1%
+  css/css-syntax                                     428       95      333  22.2%
+  css/css-contain                                    494      178      316  36.0%
+  css/css-multicol                                 1,613    1,314      299  81.5%
+  css/css-text-decor                               1,244      951      293  76.4%
+  css/motion                                       4,902    4,653      249  94.9%
+  css/css-mixins                                     505      275      230  54.5%
+  css/css-break                                      700      487      213  69.6%
+  css/css-lists                                      944      755      189  80.0%
+  css/css-font-loading                               217       52      165  24.0%
+  css/css-rhythm                                     183       25      158  13.7%
+  css/css-viewport                                   158       18      140  11.4%
+  css/css-content                                    206       79      127  38.3%
+  css/css-will-change                                127        9      118   7.1%
+  css/css-easing                                     128       32       96  25.0%
+  css/css-page                                       103        7       96   6.8%
+  css/css-counter-styles                             152       61       91  40.1%
+  css/css-nesting                                     85        1       84   1.2%
+  css/css-scroll-anchoring                            88       13       75  14.8%
+  css/compositing                                    167       96       71  57.5%
+  css/css-parser-api                                  71        4       67   5.6%
+  css/css-scrollbars                                  83       17       66  20.5%
+  css/css-ruby                                        80       23       57  28.7%
+  css/css-highlight-api                               74       18       56  24.3%
+  css/css-overscroll-behavior                         73       21       52  28.8%
+  css/css-color-adjust                               155      106       49  68.4%
+  css/css-exclusions                                  50        1       49   2.0%
+  css/css-color-hdr                                  116       77       39  66.4%
+  css/css-env                                         42       20       22  47.6%
+  css/css-size-adjust                                215      202       13  94.0%
+  css/css-forced-color-adjust                         14        3       11  21.4%
+  css/css-layout-api                                  13        4        9  30.8%
+  css/fill-stroke                                    371      364        7  98.1%
+  css/css-image-animation                              5        0        5   0.0%
+  css/fetching                                         4        0        4   0.0%
+  css/css-paint-api                                   21       18        3  85.7%
+  css/css-device-adapt                                 4        3        1  75.0%
+  css/css-forms                                        1        0        1   0.0%
+
+====================================================================================================
+## 7. FAILURE TYPE BREAKDOWN — Top 40 Categories by Failure Count
+====================================================================================================
+
+  Shows WHY each category is failing: not implemented, buggy, or timing out.
+
+  Category                  TotalFail   NotImpl     Buggy   Timeout     Other
+  ------------------------- --------- --------- --------- --------- ---------
+  encoding                  1,136,573       113 1,126,940       169     9,351
+  editing                     102,006    16,409    75,934       357     9,306
+  css                          79,107     4,059    58,693       907    15,448
+  html                         37,364     5,206    20,183     3,123     8,852
+  WebCryptoAPI                 17,364     2,829    14,211       156       168
+  referrer-policy               7,858     1,069        65       804     5,920
+  url                           7,406       239     6,621        31       515
+  dom                           5,448     1,347     3,173       110       818
+  fetch                         4,872       716     1,556       609     1,991
+  webnn                         4,001     3,020         7       171       803
+  svg                           2,891     1,298       539        43     1,011
+  content-security-policy       2,479       504       857       339       779
+  webrtc                        2,157     2,077        40         7        33
+  webgl                         2,095     1,372        11         1       711
+  webaudio                      1,938     1,693       129        30        86
+  IndexedDB                     1,819       908         0       595       316
+  service-workers               1,815       138        84        58     1,535
+  streams                       1,765       255       304       645       561
+  mathml                        1,750        78     1,525         1       146
+  scroll-animations             1,732       385     1,119         7       221
+  input-events                  1,691        63        88         8     1,532
+  shadow-dom                    1,631     1,026       259        30       316
+  web-animations                1,546       661       316        19       550
+  custom-elements               1,501        90       433         6       972
+  websockets                    1,305       179       683       262       181
+  mimesniff                     1,130         3     1,080        43         4
+  webcodecs                     1,119       806         8       123       182
+  webxr                         1,097       603         5        10       479
+  cookies                       1,058       117        52        23       866
+  xhr                           1,050        95       648       126       181
+  wasm                          1,020       311       109       529        71
+  resource-timing                 940        76        74        83       707
+  fledge                          892       757        24        27        84
+  upgrade-insecure-requests       846         8       362        90       386
+  trusted-types                   831       264       165       154       248
+  urlpattern                      814       796         0        18         0
+  preload                         783        92        54        25       612
+  pointerevents                   670         2       186        35       447
+  workers                         650       499         3       111        37
+  selection                       597        47       435        11       104
+
+====================================================================================================
+## 8. CRITICAL GAPS — Categories with 0% Pass Rate (10+ cases)
+====================================================================================================
+
+  Category                                   Cases  Suites   T/O  NULL
+  ---------------------------------------- ------- ------- ----- -----
+  accname                                      481      19     0     0
+  speculation-rules                            459     453     2     0
+  html-aam                                     286      14     0     0
+  worklets                                     250      22     4     0
+  fedcm                                        176      79     2     0
+  eventsource                                  138      99    37     0
+  signed-exchange                               94      60    50     0
+  close-watcher                                 89      65    22     0
+  encoding-detection                            75      75    31     0
+  webrtc-svc                                    67       5     0     0
+  webrtc-extensions                             57       8     0     0
+  svg-aam                                       54       7     0     0
+  mediacapture-extensions                       41       5     1     0
+  mediacapture-insertable-streams               41      17     5     0
+  dpub-aam                                      39       1     0     0
+  font-access                                   38      12     4     0
+  long-animation-frame                          35      35     2     0
+  attribution-reporting                         24      24     5     0
+  imagebitmap-renderingcontext                  20      14     0     0
+  webrtc-ice                                    20       1     0     0
+  container-timing                              19      19     0     0
+  delegated-ink                                 14       5     1     0
+  network-error-logging                         12      12     4     0
+
+====================================================================================================
+## 9. STRONG AREAS — Pass Rate >= 75% (10+ cases)
+====================================================================================================
+
+  Category                                  Pass%      Pass /    Total
+  ---------------------------------------- ------  --------   --------
+  ecmascript                               100.0%        21 /       21
+  quirks                                    98.9%     6,903 /    6,982
+  wasm                                      98.8%    82,470 /   83,490
+  selection                                 97.5%    23,145 /   23,742
+  webdriver                                 92.9%        13 /       14
+  webstorage                                89.0%     1,146 /    1,288
+  private-click-measurement                 87.5%        14 /       16
+  device-memory                             86.4%        19 /       22
+  user-timing                               80.6%       508 /      630
+  installedapp                              77.8%        14 /       18
+
+====================================================================================================
+## 10. TOP 50 WORST SUBCATEGORIES (by failing case count, 10+ cases)
+====================================================================================================
+
+  Subcategory                                                     Total     Pass     Fail  Pass%
+  ------------------------------------------------------------ -------- -------- -------- ------
+  encoding/legacy-mb-japanese                                   447,723       31  447,692   0.0%
+  encoding/legacy-mb-korean                                     410,448        4  410,444   0.0%
+  encoding/legacy-mb-tchinese                                   265,916      126  265,790   0.0%
+  editing/run                                                    96,622    7,421   89,201   7.7%
+  html/semantics                                                 16,650    4,226   12,424  25.4%
+  WebCryptoAPI/generateKey                                       13,707    2,750   10,957  20.1%
+  editing/other                                                  10,032       80    9,952   0.8%
+  html/dom                                                       11,426    4,233    7,193  37.0%
+  css/css-grid                                                    9,649    2,498    7,151  25.9%
+  referrer-policy/gen                                             7,042      354    6,688   5.0%
+  WebCryptoAPI/import_export                                      5,952       52    5,900   0.9%
+  css/css-color                                                   7,327    1,523    5,804  20.8%
+  css/css-anchor-position                                        13,557    7,804    5,753  57.6%
+  html/canvas                                                     5,088      311    4,777   6.1%
+  css/css-shapes                                                  5,946    1,893    4,053  31.8%
+  html/syntax                                                     8,477    4,487    3,990  52.9%
+  css/css-align                                                   5,205    1,392    3,813  26.7%
+  css/selectors                                                   4,620      905    3,715  19.6%
+  css/css-flexbox                                                 4,494      844    3,650  18.8%
+  dom/nodes                                                      12,502    9,080    3,422  72.6%
+  webnn/validation_tests                                          3,075        3    3,072   0.1%
+  css/css-values                                                  7,775    4,737    3,038  60.9%
+  css/cssom                                                       3,930      952    2,978  24.2%
+  css/css-fonts                                                   7,298    4,678    2,620  64.1%
+  html/rendering                                                  9,060    6,532    2,528  72.1%
+  css/css-images                                                  3,553    1,041    2,512  29.3%
+  css/css-transitions                                             3,291      784    2,507  23.8%
+  css/css-text                                                    4,475    1,993    2,482  44.5%
+  url/IdnaTestV2.window.html                                      2,671      227    2,444   8.5%
+  css/css-conditional                                             2,863      635    2,228  22.2%
+  css/css-sizing                                                  5,754    3,603    2,151  62.6%
+  webgl/idlharness.any.html                                       2,099       11    2,088   0.5%
+  html/browsers                                                   2,388      329    2,059  13.8%
+  fetch/api                                                       2,819      853    1,966  30.3%
+  svg/idlharness.window.html                                      1,780       53    1,727   3.0%
+  fetch/metadata                                                  1,764       59    1,705   3.3%
+  editing/whitespaces                                             1,654        0    1,654   0.0%
+  css/cssom-view                                                  2,216      597    1,619  26.9%
+  service-workers/service-worker                                  1,548        5    1,543   0.3%
+  mathml/relations                                                1,781      310    1,471  17.4%
+  content-security-policy/gen                                     2,480    1,120    1,360  45.2%
+  html/webappapis                                                 2,369    1,035    1,334  43.7%
+  css/css-typed-om                                                1,299       39    1,260   3.0%
+  css/css-view-transitions                                        1,270       38    1,232   3.0%
+  webaudio/idlharness.https.window.html                           1,163       12    1,151   1.0%
+  css/css-gaps                                                    3,773    2,663    1,110  70.6%
+  css/css-logical                                                 1,442      341    1,101  23.6%
+  mimesniff/mime-types                                            1,940      855    1,085  44.1%
+  css/CSS2                                                        2,501    1,436    1,065  57.4%
+  url/failure.html                                                1,211      197    1,014  16.3%
+
+====================================================================================================
+## 11. TOP 80 MOST COMMON FAILURE MESSAGES
+====================================================================================================
+
+     69,762x  assert_false: An exception must not be thrown in this case expected false got true
+     15,664x  document.execCommand is not a function
+      7,876x  RangeError
+      7,051x  The test never reaches the completion callback.
+      6,156x  assert_equals: Bad algorithm not supported expected "NotSupportedError" but got "SyntaxError"
+      5,292x  Test timed out
+      3,421x  assert_throws_js: function "function() { new TextDecoder(input); }" threw object "Error: RangeError" ("Error") expected ...
+      3,104x  promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.j...
+      2,768x  subtle.importKey is not a function
+      2,628x  promise_test: Unhandled rejection with value: object "ReferenceError: MLGraphBuilder is not defined"
+      2,610x  assert_unreached: exportKey threw an unexpected error: Error: assert_unreached: generateKey threw an unexpected error: S...
+      2,472x  assert_equals: Bad usages not supported. expected "SyntaxError" but got "TypeError"
+      1,924x  assert_true: expected true got false
+      1,898x  assert_throws_js: function "() => new URL(`https://${idnaTest.input}/x`)" did not throw
+      1,311x  assert_equals: expected false but got true
+      1,296x  assert_array_equals: expected property 0 to be 200 but got 125 (expected array [200, 200, 500, 300] got [125, 125, 130, ...
+      1,262x  assert_own_property: self does not have own property "WebGL2RenderingContext" expected property "WebGL2RenderingContext"...
+      1,235x  promise_test: Unhandled rejection with value: object "ReferenceError: RTCPeerConnection is not defined"
+      1,231x  promise_test: Unhandled rejection with value: object "TypeError: window.open is not a function"
+      1,150x  promise_test: Unhandled rejection with value: object "ReferenceError: Worker is not defined"
+      1,065x  assert_equals: expected "rgb(128, 128, 128)" but got "rgb(0, 0, 0)"
+      1,050x  assert_equals: attribute value expected (string) "" but got (object) null
+        964x  assert_equals: Bad algorithm property not supported expected "OperationError" but got "SyntaxError"
+        910x  createImageBitmap is not defined
+        881x  promise_test: Unhandled rejection with value: object "TypeError: navigator.joinAdInterestGroup is not a function"
+        822x  window.open is not a function
+        800x  "
+        796x  promise_test: Unhandled rejection with value: object "Error: get_computed_role is a testdriver.js function which cannot ...
+        740x  assert_unreached: ref currentSrc was "" Reached unreachable code
+        711x  URLPattern is not defined
+        692x  promise_test: Unhandled rejection with value: object "TypeError: window.test_driver_internal.get_computed_label is not a...
+        684x  assert_equals: Empty algorithm not supported expected "TypeError" but got "SyntaxError"
+        648x  wrapper.setHTMLUnsafe is not a function
+        632x  assert_true: position-area doesn't seem to be supported in the computed style expected true got false
+        622x  UnknownPseudoClass
+        604x  promise_test: Unhandled rejection with value: object "TypeError: fetch error"
+        591x  element[method] is not a function
+        576x  assert_equals: 'top' expected "1px" but got ""
+        569x  assert_equals: The resource request should be 'allowed'. expected "allowed" but got "blocked"
+        568x  Cannot read properties of undefined (reading 'allowedFeatures')
+        556x  TooManyContexts
+        545x  InvalidPseudoClass
+        541x  assert_equals: Green channel of the pixel at (50, 25) expected 255 but got 0
+        536x  assert_equals: wrong typeof object expected "object" but got "undefined"
+        525x  assert_equals: targetElement should be null before the popover is in the document expected (object) null but got (undefi...
+        521x  assert_unreached: Should have rejected: undefined Reached unreachable code
+        512x  promise_test: Unhandled rejection with value: object "TypeError: Cannot read properties of undefined (reading 'getRegist...
+        512x  assert_equals: One violation event should be fired expected 1 but got 0
+        507x  promise_test: Unhandled rejection with value: object "Error: delete_all_cookies() is not implemented by testdriver-vendo...
+        504x  indexedDB is not defined
+        488x  assert_true: The validity attribute doesn't exist. expected true got false
+        465x  Cannot read properties of undefined (reading 'length')
+        459x  assert_equals: expected 0 but got 1
+        429x  promise_test: Unhandled rejection with value: object "ReferenceError: SharedWorker is not defined"
+        426x  promise_test: Unhandled rejection with value: object "ReferenceError: OfflineAudioContext is not defined"
+        405x  RTCPeerConnection is not defined
+        395x  Cannot read properties of undefined (reading 'style')
+        392x  assert_equals: expected "200px" but got ""
+        392x  KeyframeEffect is not defined
+        391x  assert_equals: expected true but got false
+        375x  assert_equals: expected (object) null but got (undefined) undefined
+        374x  assert_equals: expected "rgb(0, 128, 0)" but got "rgb(0, 0, 0)"
+        323x  assert_equals: IDL get expected (boolean) true but got (undefined) undefined
+        322x  promise_test: Unhandled rejection with value: object "TypeError: Cannot read properties of undefined (reading 'addModule...
+        319x  Worker is not defined
+        314x  ctx.drawImage is not a function
+        310x  assert_equals: IDL get expected (string) "false" but got (undefined) undefined
+        304x  promise_test: Unhandled rejection with value: object "TypeError: document.execCommand is not a function"
+        300x  assert_greater_than_equal: scrollWidth should be at least padding box width expected a number greater than or equal to 1...
+        300x  assert_greater_than_equal: scrollHeight should be at least padding box height expected a number greater than or equal to...
+        300x  assert_implements: missing navigator.ml undefined
+        294x  InvalidSelector
+        294x  CSS.registerProperty is not a function
+        293x  assert_unreached: Expected URL to fail parsing Reached unreachable code
+        290x  MediaSource is not defined
+        289x  promise_test: Unhandled rejection with value: object "TypeError: Cannot read properties of undefined (reading 'currentTi...
+        288x  Cannot read properties of undefined (reading 'baseVal')
+        288x  assert_equals: 'top' expected "auto" but got ""
+        287x  Cannot read properties of undefined (reading 'open')
+        278x  
+
+====================================================================================================
+## 12. CRASH DETAILS
+====================================================================================================
+
+  3 suites crashed:
+    /dom/nodes/MutationObserver-sanity.html
+    /html/canvas/element/the-canvas-state/2d.state.saverestore.globalCompositeOperation.html
+    /html/canvas/element/the-canvas-state/2d.state.saverestore.font.html
+
+====================================================================================================
+## 13. TIMEOUT SAMPLE (first 200 timed-out suites)
+====================================================================================================
+
+  Total timed-out suites: 9273
+  Showing first 200:
+
+  /FileAPI/FileReaderSync.worker.html
+  /FileAPI/blob/Blob-array-buffer.any.worker.html
+  /FileAPI/blob/Blob-bytes.any.worker.html
+  /FileAPI/blob/Blob-constructor-endings.html
+  /FileAPI/blob/Blob-constructor.any.worker.html
+  /FileAPI/blob/Blob-in-worker.worker.html
+  /FileAPI/blob/Blob-newobject.any.sharedworker.html
+  /FileAPI/blob/Blob-newobject.any.worker.html
+  /FileAPI/blob/Blob-slice-overflow.any.worker.html
+  /FileAPI/blob/Blob-slice.any.worker.html
+  /FileAPI/blob/Blob-stream.any.worker.html
+  /FileAPI/blob/Blob-text.any.worker.html
+  /FileAPI/file/File-constructor-endings.html
+  /FileAPI/file/File-constructor.any.worker.html
+  /FileAPI/file/Worker-read-file-constructor.worker.html
+  /FileAPI/file/send-file-formdata-punctuation.any.worker.html
+  /FileAPI/file/send-file-formdata-controls.any.worker.html
+  /FileAPI/file/send-file-formdata-utf-8.any.worker.html
+  /FileAPI/file/send-file-formdata.any.worker.html
+  /FileAPI/fileReader.any.html
+  /FileAPI/fileReader.any.worker.html
+  /FileAPI/idlharness.any.worker.html
+  /FileAPI/idlharness.worker.html
+  /FileAPI/reading-data-section/Determining-Encoding.any.worker.html
+  /FileAPI/reading-data-section/FileReader-event-handler-attributes.any.worker.html
+  /FileAPI/reading-data-section/FileReader-multiple-reads.any.worker.html
+  /FileAPI/reading-data-section/filereader_abort.any.worker.html
+  /FileAPI/reading-data-section/filereader_error.any.worker.html
+  /FileAPI/reading-data-section/filereader_events.any.worker.html
+  /FileAPI/reading-data-section/filereader_readAsArrayBuffer.any.worker.html
+  /FileAPI/reading-data-section/filereader_readAsBinaryString.any.worker.html
+  /FileAPI/reading-data-section/filereader_readAsDataURL.any.worker.html
+  /FileAPI/reading-data-section/filereader_readAsText.any.worker.html
+  /FileAPI/reading-data-section/filereader_readystate.any.worker.html
+  /FileAPI/reading-data-section/filereader_result.any.worker.html
+  /FileAPI/unicode.html
+  /FileAPI/url/cross-global-revoke.sub.html
+  /FileAPI/url/multi-global-origin-serialization.sub.html
+  /FileAPI/url/sandboxed-iframe.html
+  /FileAPI/url/unicode-origin.sub.html
+  /FileAPI/url/url-format.any.worker.html
+  /FileAPI/url/url-in-tags-revoke.window.html
+  /FileAPI/url/url-in-tags.window.html
+  /FileAPI/url/url-reload.window.html
+  /FileAPI/url/url-with-fetch.any.worker.html
+  /FileAPI/url/url-with-xhr.any.worker.html
+  /IndexedDB/abort-in-initial-upgradeneeded.any.sharedworker.html
+  /IndexedDB/abort-in-initial-upgradeneeded.any.worker.html
+  /IndexedDB/bindings-inject-keys-bypass.any.sharedworker.html
+  /IndexedDB/bindings-inject-keys-bypass.any.worker.html
+  /IndexedDB/bindings-inject-values-bypass.any.sharedworker.html
+  /IndexedDB/bindings-inject-values-bypass.any.worker.html
+  /IndexedDB/blob-composite-blob-reads.any.worker.html
+  /IndexedDB/blob-contenttype.any.worker.html
+  /IndexedDB/blob-delete-objectstore-db.any.worker.html
+  /IndexedDB/blob-valid-after-abort.any.sharedworker.html
+  /IndexedDB/blob-valid-after-abort.any.worker.html
+  /IndexedDB/blob-valid-after-deletion.any.worker.html
+  /IndexedDB/blob-valid-before-commit.any.worker.html
+  /IndexedDB/clone-before-keypath-eval.any.sharedworker.html
+  /IndexedDB/clone-before-keypath-eval.any.worker.html
+  /IndexedDB/close-in-upgradeneeded.any.sharedworker.html
+  /IndexedDB/close-in-upgradeneeded.any.worker.html
+  /IndexedDB/crashtests/create-index.any.sharedworker.html
+  /IndexedDB/crashtests/create-index.any.worker.html
+  /IndexedDB/cursor-overloads.any.sharedworker.html
+  /IndexedDB/cursor-overloads.any.worker.html
+  /IndexedDB/database-names-by-origin.html
+  /IndexedDB/delete-range.any.worker.html
+  /IndexedDB/delete-request-queue.any.sharedworker.html
+  /IndexedDB/delete-request-queue.any.worker.html
+  /IndexedDB/error-attributes.any.sharedworker.html
+  /IndexedDB/error-attributes.any.worker.html
+  /IndexedDB/event-dispatch-active-flag.any.sharedworker.html
+  /IndexedDB/event-dispatch-active-flag.any.worker.html
+  /IndexedDB/file_support.sub.html
+  /IndexedDB/fire-error-event-exception.any.sharedworker.html
+  /IndexedDB/fire-error-event-exception.any.worker.html
+  /IndexedDB/fire-success-event-exception.any.sharedworker.html
+  /IndexedDB/fire-success-event-exception.any.worker.html
+  /IndexedDB/fire-upgradeneeded-event-exception.any.sharedworker.html
+  /IndexedDB/fire-upgradeneeded-event-exception.any.worker.html
+  /IndexedDB/get-databases.any.worker.html
+  /IndexedDB/globalscope-indexedDB-SameObject.any.sharedworker.html
+  /IndexedDB/globalscope-indexedDB-SameObject.any.worker.html
+  /IndexedDB/historical.any.sharedworker.html
+  /IndexedDB/historical.any.worker.html
+  /IndexedDB/idb-binary-key-detached.any.sharedworker.html
+  /IndexedDB/idb-binary-key-detached.any.worker.html
+  /IndexedDB/idb-binary-key-roundtrip.any.sharedworker.html
+  /IndexedDB/idb-binary-key-roundtrip.any.worker.html
+  /IndexedDB/idb-explicit-commit-throw.any.worker.html
+  /IndexedDB/idb-explicit-commit.any.worker.html
+  /IndexedDB/idb-partitioned-basic.sub.html
+  /IndexedDB/idb-partitioned-coverage.sub.html
+  /IndexedDB/idb-partitioned-persistence.sub.html
+  /IndexedDB/idb_binary_key_conversion.any.sharedworker.html
+  /IndexedDB/idb_binary_key_conversion.any.worker.html
+  /IndexedDB/idbcursor-advance-continue-async.any.sharedworker.html
+  /IndexedDB/idbcursor-advance-continue-async.any.worker.html
+  /IndexedDB/idbcursor-advance-exception-order.any.sharedworker.html
+  /IndexedDB/idbcursor-advance-exception-order.any.worker.html
+  /IndexedDB/idbcursor-advance-invalid.any.sharedworker.html
+  /IndexedDB/idbcursor-advance-invalid.any.worker.html
+  /IndexedDB/idbcursor-advance.any.sharedworker.html
+  /IndexedDB/idbcursor-advance.any.worker.html
+  /IndexedDB/idbcursor-continue-exception-order.any.sharedworker.html
+  /IndexedDB/idbcursor-continue-exception-order.any.worker.html
+  /IndexedDB/idbcursor-continue.any.sharedworker.html
+  /IndexedDB/idbcursor-continue.any.worker.html
+  /IndexedDB/idbcursor-continuePrimaryKey-exception-order.any.sharedworker.html
+  /IndexedDB/idbcursor-continuePrimaryKey-exception-order.any.worker.html
+  /IndexedDB/idbcursor-continuePrimaryKey-exceptions.any.sharedworker.html
+  /IndexedDB/idbcursor-continuePrimaryKey-exceptions.any.worker.html
+  /IndexedDB/idbcursor-continuePrimaryKey.any.sharedworker.html
+  /IndexedDB/idbcursor-continuePrimaryKey.any.worker.html
+  /IndexedDB/idbcursor-delete-exception-order.any.sharedworker.html
+  /IndexedDB/idbcursor-delete-exception-order.any.worker.html
+  /IndexedDB/idbcursor-direction-index-keyrange.any.sharedworker.html
+  /IndexedDB/idbcursor-direction-index-keyrange.any.worker.html
+  /IndexedDB/idbcursor-direction-index.any.sharedworker.html
+  /IndexedDB/idbcursor-direction-index.any.worker.html
+  /IndexedDB/idbcursor-direction-objectstore-keyrange.any.sharedworker.html
+  /IndexedDB/idbcursor-direction-objectstore-keyrange.any.worker.html
+  /IndexedDB/idbcursor-direction-objectstore.any.sharedworker.html
+  /IndexedDB/idbcursor-direction-objectstore.any.worker.html
+  /IndexedDB/idbcursor-direction.any.html
+  /IndexedDB/idbcursor-direction.any.sharedworker.html
+  /IndexedDB/idbcursor-direction.any.worker.html
+  /IndexedDB/idbcursor-iterating-update.any.sharedworker.html
+  /IndexedDB/idbcursor-iterating-update.any.worker.html
+  /IndexedDB/idbcursor-key.any.sharedworker.html
+  /IndexedDB/idbcursor-key.any.worker.html
+  /IndexedDB/idbcursor-primarykey.any.sharedworker.html
+  /IndexedDB/idbcursor-primarykey.any.worker.html
+  /IndexedDB/idbcursor-request-source.any.sharedworker.html
+  /IndexedDB/idbcursor-request-source.any.worker.html
+  /IndexedDB/idbcursor-request.any.worker.html
+  /IndexedDB/idbcursor-reused.any.sharedworker.html
+  /IndexedDB/idbcursor-reused.any.worker.html
+  /IndexedDB/idbcursor-source.any.sharedworker.html
+  /IndexedDB/idbcursor-source.any.worker.html
+  /IndexedDB/idbcursor-update-exception-order.any.sharedworker.html
+  /IndexedDB/idbcursor-update-exception-order.any.worker.html
+  /IndexedDB/idbcursor_advance_index.any.sharedworker.html
+  /IndexedDB/idbcursor_advance_index.any.worker.html
+  /IndexedDB/idbcursor_advance_objectstore.any.sharedworker.html
+  /IndexedDB/idbcursor_advance_objectstore.any.worker.html
+  /IndexedDB/idbcursor_continue_delete_objectstore.any.sharedworker.html
+  /IndexedDB/idbcursor_continue_delete_objectstore.any.worker.html
+  /IndexedDB/idbcursor_continue_index.any.sharedworker.html
+  /IndexedDB/idbcursor_continue_index.any.worker.html
+  /IndexedDB/idbcursor_continue_invalid.any.sharedworker.html
+  /IndexedDB/idbcursor_continue_invalid.any.worker.html
+  /IndexedDB/idbcursor_continue_objectstore.any.sharedworker.html
+  /IndexedDB/idbcursor_continue_objectstore.any.worker.html
+  /IndexedDB/idbcursor_delete_index.any.sharedworker.html
+  /IndexedDB/idbcursor_delete_index.any.worker.html
+  /IndexedDB/idbcursor_delete_objectstore.any.sharedworker.html
+  /IndexedDB/idbcursor_delete_objectstore.any.worker.html
+  /IndexedDB/idbcursor_iterating.any.sharedworker.html
+  /IndexedDB/idbcursor_iterating.any.worker.html
+  /IndexedDB/idbcursor_update_index.any.sharedworker.html
+  /IndexedDB/idbcursor_update_index.any.worker.html
+  /IndexedDB/idbcursor_update_objectstore.any.sharedworker.html
+  /IndexedDB/idbcursor_update_objectstore.any.worker.html
+  /IndexedDB/idbdatabase-createObjectStore-exception-order.any.sharedworker.html
+  /IndexedDB/idbdatabase-createObjectStore-exception-order.any.worker.html
+  /IndexedDB/idbdatabase-deleteObjectStore-exception-order.any.sharedworker.html
+  /IndexedDB/idbdatabase-deleteObjectStore-exception-order.any.worker.html
+  /IndexedDB/idbdatabase-transaction-exception-order.any.sharedworker.html
+  /IndexedDB/idbdatabase-transaction-exception-order.any.worker.html
+  /IndexedDB/idbdatabase_close.any.sharedworker.html
+  /IndexedDB/idbdatabase_close.any.worker.html
+  /IndexedDB/idbdatabase_createObjectStore.any.sharedworker.html
+  /IndexedDB/idbdatabase_createObjectStore.any.worker.html
+  /IndexedDB/idbdatabase_deleteObjectStore.any.sharedworker.html
+  /IndexedDB/idbdatabase_deleteObjectStore.any.worker.html
+  /IndexedDB/idbdatabase_transaction.any.sharedworker.html
+  /IndexedDB/idbdatabase_transaction.any.worker.html
+  /IndexedDB/idbfactory-databases-opaque-origin.html
+  /IndexedDB/idbfactory-deleteDatabase-opaque-origin.html
+  /IndexedDB/idbfactory-deleteDatabase-request-success.any.sharedworker.html
+  /IndexedDB/idbfactory-deleteDatabase-request-success.any.worker.html
+  /IndexedDB/idbfactory-open-error-properties.any.sharedworker.html
+  /IndexedDB/idbfactory-open-error-properties.any.worker.html
+  /IndexedDB/idbfactory-open-opaque-origin.html
+  /IndexedDB/idbfactory-open-request-error.any.sharedworker.html
+  /IndexedDB/idbfactory-open-request-error.any.worker.html
+  /IndexedDB/idbfactory-open-request-success.any.sharedworker.html
+  /IndexedDB/idbfactory-open-request-success.any.worker.html
+  /IndexedDB/idbfactory_cmp.any.sharedworker.html
+  /IndexedDB/idbfactory_cmp.any.worker.html
+  /IndexedDB/idbfactory_deleteDatabase.any.sharedworker.html
+  /IndexedDB/idbfactory_deleteDatabase.any.worker.html
+  /IndexedDB/idbfactory_open.any.sharedworker.html
+  /IndexedDB/idbfactory_open.any.worker.html
+  /IndexedDB/idbindex-cross-realm-methods.html
+  /IndexedDB/idbindex-getAll-enforcerange.any.sharedworker.html
+  /IndexedDB/idbindex-getAll-enforcerange.any.worker.html
+
+====================================================================================================
+## 14. HIGH-IMPACT IMPLEMENTATION PRIORITIES
+====================================================================================================
+
+  Ranked by: weight x gap% x log(failing_cases) x (1 + not_impl_ratio)
+  Higher not-impl ratio = easier to scope (add missing APIs vs debug behavior).
+
+    # Area                            Wt  Pass%     Fail  NotImpl   NI%  Why
+  --- ------------------------------ --- ------ -------- -------- -----  ------------------------------
+    1 Web Workers                      5   3.3%      650      499   77%  Missing APIs/features
+    2 WebRTC                           3   1.0%    2,157    2,077   96%  Missing APIs/features
+    3 IndexedDB                        4   0.9%    1,819      908   50%  Missing APIs/features
+    4 Text Encoding                    3   0.0% 1,136,573      113    0%  Buggy implementations
+    5 Fetch API                        5  19.9%    4,872      716   15%  Buggy implementations
+    6 Web Animations                   4   7.4%    1,546      661   43%  Missing APIs/features
+    7 Shadow DOM                       4  19.9%    1,631    1,026   63%  Missing APIs/features
+    8 Referrer Policy                  4   7.2%    7,858    1,069   14%  Missing APIs/features
+    9 WebGL                            3   0.6%    2,095    1,372   65%  Missing APIs/features
+   10 Editing APIs                     3   6.9%  102,006   16,409   16%  Buggy implementations
+   11 Cookies                          5   6.5%    1,058      117   11%  Missing APIs/features
+   12 Service Workers                  4   2.3%    1,815      138    8%  Missing APIs/features
+   13 CSS                              5  48.5%   79,107    4,059    5%  Buggy implementations
+   14 URL Parsing                      4  18.6%    7,406      239    3%  Buggy implementations
+   15 CSP                              5  36.6%    2,479      504   20%  Buggy implementations
+   16 Web Crypto                       3  14.3%   17,364    2,829   16%  Buggy implementations
+   17 Streams API                      4  15.8%    1,765      255   14%  Timeouts/hangs
+   18 SVG                              3  17.6%    2,891    1,298   45%  Missing APIs/features
+   19 CORS                             5   7.4%      374        1    0%  Buggy implementations
+   20 HTML Spec                        5  55.9%   37,364    5,206   14%  Buggy implementations
+   21 WebSockets                       4  19.3%    1,305      179   14%  Buggy implementations
+   22 EventSource/SSE                  3   0.0%      138       98   71%  Missing APIs/features
+   23 Trusted Types                    3   6.1%      831      264   32%  Missing APIs/features
+   24 WebCodecs                        2   0.4%    1,119      806   72%  Missing APIs/features
+   25 Media Source                     2   1.5%      518      468   90%  Missing APIs/features
+   26 Clipboard APIs                   3   6.7%      222      105   47%  Missing APIs/features
+   27 Input Events                     3   4.0%    1,691       63    4%  Buggy implementations
+   28 Sanitizer API                    2   3.0%      351      333   95%  Missing APIs/features
+   29 Resource Timing                  3   3.4%      940       76    8%  Timeouts/hangs
+   30 File System API                  2   1.7%      286      249   87%  Missing APIs/features
+
+====================================================================================================
+## 15. CATEGORIES NOT INCLUDED IN READINESS SCORECARD
+====================================================================================================
+
+  These categories exist in the data but are not part of the modern web app
+  readiness assessment (hardware APIs, experimental features, etc.):
+
+  Category                                   Cases    Pass  Pass%
+  ---------------------------------------- ------- ------- ------
+  webnn                                      4,239     238   5.6%
+  webxr                                      1,219     122  10.0%
+  fledge                                       894       2   0.2%
+  preload                                      821      38   4.6%
+  urlpattern                                   819       5   0.6%
+  wai-aria                                     529       9   1.7%
+  accname                                      481       0   0.0%
+  feature-policy                               475       1   0.2%
+  fenced-frame                                 465      10   2.2%
+  speculation-rules                            459       0   0.0%
+  webusb                                       458      38   8.3%
+  mediacapture-record                          402       2   0.5%
+  bluetooth                                    378      24   6.3%
+  mediacapture-streams                         365      22   6.0%
+  ai                                           309       1   0.3%
+  speech-api                                   302      18   6.0%
+  html-aam                                     286       0   0.0%
+  encrypted-media                              286      25   8.7%
+  infrastructure                               225      42  18.7%
+  shared-storage                               223      15   6.7%
+  payment-request                              219       5   2.3%
+  webauthn                                     218      61  28.0%
+  client-hints                                 215      47  21.9%
+  webrtc-encoded-transform                     199      23  11.6%
+  xml                                          191       6   3.1%
+  screen-capture                               185      14   7.6%
+  fedcm                                        176       0   0.0%
+  web-nfc                                      173       3   1.7%
+  mediacapture-image                           164      53  32.3%
+  accelerometer                                150       5   3.3%
+  media-capabilities                           148      22  14.9%
+  webvr                                        138      34  24.6%
+  compat                                       137      33  24.1%
+  orientation-event                            136      16  11.8%
+  mediasession                                 129      21  16.3%
+  credential-management                        128      32  25.0%
+  file-system-access                           127      16  12.6%
+  geolocation                                  123      28  22.8%
+  presentation-api                             115      16  13.9%
+  gamepad                                      115      41  35.7%
+  shape-detection                              114       2   1.8%
+  magnetometer                                 111       4   3.6%
+  compute-pressure                             107       2   1.9%
+  orientation-sensor                           107       4   3.7%
+  soft-navigation-heuristics                   102       1   1.0%
+  background-fetch                              96       9   9.4%
+  console                                       95      17  17.9%
+  signed-exchange                               94       0   0.0%
+  connection-allowlist                          92      17  18.5%
+  webmidi                                       89      12  13.5%
+  webhid                                        89      22  24.7%
+  push-api                                      87      17  19.5%
+  digital-credentials                           85       1   1.2%
+  serial                                        83      21  25.3%
+  encoding-detection                            75       0   0.0%
+  storage-access-api                            75       9  12.0%
+  screen-wake-lock                              73      13  17.8%
+  geolocation-sensor                            70       3   4.3%
+  entries-api                                   68      18  26.5%
+  webrtc-identity                               68      21  30.9%
+  webrtc-svc                                    67       0   0.0%
+  battery-status                                65      14  21.5%
+  web-share                                     65      16  24.6%
+  screen-orientation                            64      16  25.0%
+  secure-payment-confirmation                   63       3   4.8%
+  idle-detection                                62       1   1.6%
+  mediacapture-fromelement                      62      23  37.1%
+  pointerlock                                   61      32  52.5%
+  animation-worklet                             59       8  13.6%
+  webrtc-extensions                             57       0   0.0%
+  reporting                                     57       2   3.5%
+  device-bound-session-credentials              56       1   1.8%
+  longtask-timing                               56       1   1.8%
+  element-timing                                55       3   5.5%
+  svg-aam                                       54       0   0.0%
+  gyroscope                                     54       3   5.6%
+  private-aggregation                           54       4   7.4%
+  ambient-light                                 50       3   6.0%
+  clear-site-data                               49       1   2.0%
+  ua-client-hints                               49      17  34.7%
+  remote-playback                               47      12  25.5%
+  generic-sensor                                46       2   4.3%
+  netinfo                                       46      17  37.0%
+  audio-output                                  45      17  37.8%
+  payment-handler                               44      12  27.3%
+  virtual-keyboard                              43      15  34.9%
+  browsing-topics                               42       7  16.7%
+  mediacapture-extensions                       41       0   0.0%
+  mediacapture-insertable-streams               41       0   0.0%
+  is-input-pending                              41      13  31.7%
+  document-picture-in-picture                   40       1   2.5%
+  dpub-aam                                      39       0   0.0%
+  webrtc-stats                                  39       2   5.1%
+  font-access                                   38       0   0.0%
+  keyboard-lock                                 38      14  36.8%
+  forced-colors-mode                            37      11  29.7%
+  periodic-background-sync                      36      10  27.8%
+  js-self-profiling                             35       2   5.7%
+  content-index                                 35       7  20.0%
+  parakeet                                      35      13  37.1%
+  old-tests                                     35      17  48.6%
+  video-rvfc                                    34      12  35.3%
+  badging                                       34      17  50.0%
+  visual-viewport                               34      19  55.9%
+  web-bundle                                    32       1   3.1%
+  device-posture                                31      14  45.2%
+  media-playback-quality                        30      11  36.7%
+  picture-in-picture                            29       1   3.4%
+  keyboard-map                                  27       4  14.8%
+  captured-mouse-events                         26       2   7.7%
+  vibration                                     26      13  50.0%
+  gpc                                           25      18  72.0%
+  attribution-reporting                         24       0   0.0%
+  top-level-storage-access-api                  24       1   4.2%
+  subapps                                       23       1   4.3%
+  mst-content-hint                              23       5  21.7%
+  page-lifecycle                                23      13  56.5%
+  input-device-capabilities                     22       9  40.9%
+  autoplay-policy-detection                     22      14  63.6%
+  html-media-capture                            22      14  63.6%
+  device-memory                                 22      19  86.4%
+  imagebitmap-renderingcontext                  20       0   0.0%
+  webrtc-ice                                    20       0   0.0%
+  measure-memory                                20       4  20.0%
+  container-timing                              19       0   0.0%
+  document-policy                               19       3  15.8%
+  proximity                                     19       3  15.8%
+  background-sync                               18       8  44.4%
+  installedapp                                  18      14  77.8%
+  merchant-validation                           17       1   5.9%
+  private-click-measurement                     16      14  87.5%
+  loading                                       15       1   6.7%
+  trust-tokens                                  15       6  40.0%
+  delegated-ink                                 14       0   0.0%
+  webdriver                                     14      13  92.9%
+  web-otp                                       13       6  46.2%
+  network-error-logging                         12       0   0.0%
+  server-timing                                 11       1   9.1%
+  eyedropper                                    11       2  18.2%
+  contacts                                       9       0   0.0%
+  managed                                        9       0   0.0%
+  screen-details                                 9       0   0.0%
+  webrtc-priority                                9       0   0.0%
+  core-aam                                       8       0   0.0%
+  permissions-request                            8       4  50.0%
+  permissions-revoke                             8       4  50.0%
+  shared-storage-selecturl-limit                 7       0   0.0%
+  https-upgrades                                 6       0   0.0%
+  mediacapture-region                            6       0   0.0%
+  payment-method-basic-card                      6       0   0.0%
+  savedata                                       6       3  50.0%
+  direct-sockets                                 5       0   0.0%
+  mediacapture-handle                            5       0   0.0%
+  timing-entrytypes-registry                     5       4  80.0%
+
+====================================================================================================
+END OF REPORT
+====================================================================================================
