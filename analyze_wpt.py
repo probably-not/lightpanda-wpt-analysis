@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Analyze LightPanda's Web Platform Test results from out.json.
+Analyze Lightpanda's Web Platform Test results from out.json.
 
 Structure (verified via discovery):
   Entry: {pass: bool, crash: bool, name: str, cases: list|null, elapsed: int, message?: str}
