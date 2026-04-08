@@ -1,0 +1,1012 @@
+================================================================================
+1. TOP-LEVEL ENTRY STRUCTURE
+================================================================================
+
+  Fields found across all entries:
+  Field                Present In / 36857  Types
+  -------------------- ----------   -----  ------------------------------
+  pass                      36857 / 36857  bool(36857)
+  crash                     36857 / 36857  bool(36857)
+  name                      36857 / 36857  str(36857)
+  cases                     36857 / 36857  list(36066), NoneType(791)
+  elapsed                   36857 / 36857  int(36857)
+  message                     791 / 36857  str(791)
+
+  Entries with 'cases' missing entirely: 0
+  Entries with 'cases' = null:           791
+  Entries with 'cases' = []:             0
+
+================================================================================
+2. CASE-LEVEL STRUCTURE (inside 'cases' arrays)
+================================================================================
+
+  Total cases examined: 1,745,422
+
+  Field                  Present In / 1,745,422  Types
+  -------------------- ------------   ----------  ------------------------------
+  pass                      1745422 / 1,745,422  bool(1745422)
+  name                      1745422 / 1,745,422  str(1745422)
+  message                   1438092 / 1,745,422  str(1438092)
+
+================================================================================
+3. SAMPLE ENTRIES (first 3 passing, first 3 failing, first 3 with null cases)
+================================================================================
+
+  --- PASSING ---
+  {
+    "pass": true,
+    "crash": false,
+    "name": "/FileAPI/FileReader/progress_event_bubbles_cancelable.html",
+    "cases": [
+        {
+            "pass": true,
+            "name": "Check the values of bubbles and cancelable are false when the progress event is dispatched"
+        }
+    ],
+    "elapsed": 84214512
+}
+  {
+    "pass": true,
+    "crash": false,
+    "name": "/FileAPI/blob/Blob-array-buffer.any.html",
+    "cases": [
+        {
+            "pass": true,
+            "name": "Blob.arrayBuffer()"
+        },
+        {
+            "pass": true,
+            "name": "Blob.arrayBuffer() empty Blob data"
+        },
+        {
+            "pass": true,
+            "name": "Blob.arrayBuffer() non-ascii input"
+        },
+        "... (5 total)"
+    ],
+    "elapsed": 87371886
+}
+  {
+    "pass": true,
+    "crash": false,
+    "name": "/FileAPI/blob/Blob-bytes.any.html",
+    "cases": [
+        {
+            "pass": true,
+            "name": "Blob.bytes()"
+        },
+        {
+            "pass": true,
+            "name": "Blob.bytes() empty Blob data"
+        },
+        {
+            "pass": true,
+            "name": "Blob.bytes() non-ascii input"
+        },
+        "... (5 total)"
+    ],
+    "elapsed": 71638961
+}
+
+  --- FAILING ---
+  {
+    "pass": false,
+    "crash": false,
+    "name": "/FileAPI/Blob-methods-from-detached-frame.html",
+    "cases": [
+        {
+            "pass": false,
+            "name": "slice()",
+            "message": "|assert_true: expected true got false"
+        },
+        {
+            "pass": true,
+            "name": "text()"
+        },
+        {
+            "pass": true,
+            "name": "arrayBuffer()"
+        },
+        "... (5 total)"
+    ],
+    "elapsed": 89803536
+}
+  {
+    "pass": false,
+    "crash": false,
+    "name": "/FileAPI/BlobURL/cross-partition-self-fetch.https.html",
+    "cases": [
+        {
+            "pass": false,
+            "name": "Blob URL created in a cross-partition context can fetch itself in a same-partition context.",
+            "message": "|assert_equals: this test assumes that the page's window.location.host corresponds to get_host_info().HTTPS_ORIGIN expected \"https://web-platform.test:8443\" but got \"https://web-platform.test:8000\""
+        }
+    ],
+    "elapsed": 120524182
+}
+  {
+    "pass": false,
+    "crash": false,
+    "name": "/FileAPI/BlobURL/cross-partition-navigation.https.html",
+    "cases": [
+        {
+            "pass": false,
+            "name": "Blob URL window.open should enforce noopener for a cross-top-level-site navigation",
+            "message": "|assert_equals: this test assumes that the page's window.location.host corresponds to get_host_info().HTTPS_ORIGIN expected \"https://web-platform.test:8443\" but got \"https://web-platform.test:8000\""
+        },
+        {
+            "pass": false,
+            "name": "Blob URL should partition subframe navigation.",
+            "message": "|assert_equals: this test assumes that the page's window.location.host corresponds to get_host_info().HTTPS_ORIGIN expected \"https://web-platform.test:8443\" but got \"https://web-platform.test:8000\""
+        },
+        {
+            "pass": false,
+            "name": "Blob URL link click should enforce noopener for a cross-top-level-site navigation",
+            "message": "|assert_equals: this test assumes that the page's window.location.host corresponds to get_host_info().HTTPS_ORIGIN expected \"https://web-platform.test:8443\" but got \"https://web-platform.test:8000\""
+        },
+        "... (4 total)"
+    ],
+    "elapsed": 134591323
+}
+
+  --- NULL CASES ---
+  {
+    "pass": false,
+    "crash": false,
+    "name": "/acid/acid3/numbered-tests.html",
+    "message": "context canceled",
+    "cases": null,
+    "elapsed": 830514602
+}
+  {
+    "pass": false,
+    "crash": false,
+    "name": "/accessibility/svg-mouse-listener.html",
+    "message": "context canceled",
+    "cases": null,
+    "elapsed": 1583337633
+}
+  {
+    "pass": false,
+    "crash": false,
+    "name": "/content-security-policy/form-action/form-action-src-javascript-blocked.sub.html",
+    "message": "Cannot find default execution context (-32000)",
+    "cases": null,
+    "elapsed": 22965976
+}
+
+================================================================================
+4. ALL TOP-LEVEL CATEGORIES (from test name paths)
+================================================================================
+
+  Total unique categories: 260
+
+  Category                                       Suites     Cases      Pass  Pass%
+  --------------------------------------------- ------- --------- --------- ------
+  encoding                                        1,427 1,136,978       405   0.0%
+  css                                             6,864   153,635    74,528  48.5%
+  editing                                           692   109,522     7,516   6.9%
+  html                                            8,085    84,642    47,278  55.9%
+  wasm                                              964    83,490    82,470  98.8%
+  selection                                         114    23,742    23,145  97.5%
+  dom                                               690    21,333    15,885  74.5%
+  WebCryptoAPI                                      263    20,260     2,896  14.3%
+  url                                                78     9,095     1,689  18.6%
+  referrer-policy                                 1,390     8,469       611   7.2%
+  quirks                                             17     6,982     6,903  98.9%
+  fetch                                             866     6,083     1,211  19.9%
+  webnn                                             737     4,239       238   5.6%
+  content-security-policy                           848     3,909     1,430  36.6%
+  custom-elements                                   177     3,896     2,395  61.5%
+  svg                                               576     3,509       618  17.6%
+  webaudio                                          268     2,648       710  26.8%
+  webrtc                                            218     2,179        22   1.0%
+  webgl                                               8     2,108        13   0.6%
+  streams                                           714     2,097       332  15.8%
+  mathml                                            172     2,065       315  15.3%
+  scroll-animations                                 190     2,063       331  16.0%
+  shadow-dom                                        230     2,037       406  19.9%
+  mimesniff                                           6     1,985       855  43.1%
+  service-workers                                   322     1,857        42   2.3%
+  IndexedDB                                         813     1,835        16   0.9%
+  input-events                                       33     1,762        71   4.0%
+  web-animations                                    133     1,669       123   7.4%
+  websockets                                        773     1,617       312  19.3%
+  xhr                                               422     1,575       525  33.3%
+  webstorage                                         51     1,288     1,146  89.0%
+  webxr                                             161     1,219       122  10.0%
+  cookies                                            82     1,132        74   6.5%
+  webcodecs                                         230     1,124         5   0.4%
+  upgrade-insecure-requests                         197     1,000       154  15.4%
+  resource-timing                                   143       973        33   3.4%
+  mixed-content                                     163       958       569  59.4%
+  pointerevents                                     253       922       252  27.3%
+  fledge                                            189       894         2   0.2%
+  trusted-types                                     232       885        54   6.1%
+  FileAPI                                            96       864       371  42.9%
+  preload                                            75       821        38   4.6%
+  urlpattern                                         25       819         5   0.6%
+  workers                                           331       672        22   3.3%
+  user-timing                                        62       630       508  80.6%
+  permissions-policy                                106       590        23   3.9%
+  webidl                                             96       547       284  51.9%
+  wai-aria                                           29       529         9   1.7%
+  media-source                                       85       526         8   1.5%
+  compression                                       165       484         4   0.8%
+  accname                                            19       481         0   0.0%
+  feature-policy                                     49       475         1   0.2%
+  fenced-frame                                      207       465        10   2.2%
+  navigation-api                                    456       465        52  11.2%
+  speculation-rules                                 453       459         0   0.0%
+  webusb                                             49       458        38   8.3%
+  domparsing                                         31       452       183  40.5%
+  uievents                                           64       448       143  31.9%
+  cors                                               27       404        30   7.4%
+  mediacapture-record                               119       402         2   0.5%
+  navigation-timing                                  56       399       211  52.9%
+  subresource-integrity                              35       387       138  35.7%
+  bluetooth                                         155       378        24   6.3%
+  mediacapture-streams                               57       365        22   6.0%
+  sanitizer-api                                      17       362        11   3.0%
+  cookiestore                                        74       311        23   7.4%
+  ai                                                 68       309         1   0.3%
+  speech-api                                         16       302        18   6.0%
+  fs                                                 62       291         5   1.7%
+  encrypted-media                                    99       286        25   8.7%
+  html-aam                                           14       286         0   0.0%
+  webtransport                                       60       258         1   0.4%
+  webmessaging                                      160       256        88  34.4%
+  worklets                                           22       250         0   0.0%
+  clipboard-apis                                     56       238        16   6.7%
+  webvtt                                             71       234        23   9.8%
+  infrastructure                                    125       225        42  18.7%
+  shared-storage                                     90       223        15   6.7%
+  fullscreen                                         77       220       109  49.5%
+  payment-request                                    33       219         5   2.3%
+  webauthn                                           53       218        61  28.0%
+  client-hints                                      131       215        47  21.9%
+  web-locks                                          81       215        18   8.4%
+  webrtc-encoded-transform                           37       199        23  11.6%
+  intersection-observer                             116       195        48  24.6%
+  xml                                                 6       191         6   3.1%
+  storage                                            56       186        46  24.7%
+  screen-capture                                     15       185        14   7.6%
+  scroll-to-text-fragment                            22       177        11   6.2%
+  fedcm                                              79       176         0   0.0%
+  web-nfc                                            11       173         3   1.7%
+  touch-events                                       12       167        36  21.6%
+  mediacapture-image                                 23       164        53  32.3%
+  notifications                                      28       160         7   4.4%
+  x-frame-options                                     6       157        22  14.0%
+  performance-timeline                               75       154        67  43.5%
+  js                                                 35       152       112  73.7%
+  accelerometer                                      12       150         5   3.3%
+  media-capabilities                                 12       148        22  14.9%
+  event-timing                                       72       140        17  12.1%
+  scheduler                                         114       140         2   1.4%
+  eventsource                                        99       138         0   0.0%
+  webvr                                               7       138        34  24.6%
+  compat                                             12       137        33  24.1%
+  orientation-event                                  25       136        16  11.8%
+  mediasession                                        8       129        21  16.3%
+  credential-management                              12       128        32  25.0%
+  domxpath                                           32       128         2   1.6%
+  file-system-access                                 10       127        16  12.6%
+  geolocation                                        20       123        28  22.8%
+  layout-instability                                 82       117         2   1.7%
+  gamepad                                             5       115        41  35.7%
+  presentation-api                                   13       115        16  13.9%
+  shape-detection                                    27       114         2   1.8%
+  magnetometer                                       10       111         4   3.6%
+  compute-pressure                                   45       107         2   1.9%
+  orientation-sensor                                 16       107         4   3.7%
+  import-maps                                        57       104        41  39.4%
+  soft-navigation-heuristics                         76       102         1   1.0%
+  inert                                              26       101        18  17.8%
+  largest-contentful-paint                           67        98         6   6.1%
+  background-fetch                                   14        96         9   9.4%
+  console                                            51        95        17  17.9%
+  signed-exchange                                    60        94         0   0.0%
+  connection-allowlist                               14        92        17  18.5%
+  close-watcher                                      65        89         0   0.0%
+  webhid                                              6        89        22  24.7%
+  webmidi                                             1        89        12  13.5%
+  beacon                                             16        88        14  15.9%
+  push-api                                           12        87        17  19.5%
+  permissions                                        13        86        59  68.6%
+  digital-credentials                                17        85         1   1.2%
+  resize-observer                                    16        83        26  31.3%
+  serial                                             11        83        21  25.3%
+  encoding-detection                                 75        75         0   0.0%
+  storage-access-api                                 40        75         9  12.0%
+  screen-wake-lock                                   18        73        13  17.8%
+  paint-timing                                       54        72         2   2.8%
+  geolocation-sensor                                 11        70         3   4.3%
+  entries-api                                         1        68        18  26.5%
+  webrtc-identity                                     4        68        21  30.9%
+  webrtc-svc                                          5        67         0   0.0%
+  battery-status                                     17        65        14  21.5%
+  web-share                                          14        65        16  24.6%
+  screen-orientation                                 15        64        16  25.0%
+  secure-payment-confirmation                        20        63         3   4.8%
+  idle-detection                                     12        62         1   1.6%
+  mediacapture-fromelement                           11        62        23  37.1%
+  pointerlock                                        13        61        32  52.5%
+  animation-worklet                                  24        59         8  13.6%
+  hr-time                                            19        58        31  53.4%
+  requestidlecallback                                20        58        39  67.2%
+  reporting                                          25        57         2   3.5%
+  webrtc-extensions                                   8        57         0   0.0%
+  device-bound-session-credentials                   27        56         1   1.8%
+  longtask-timing                                    21        56         1   1.8%
+  element-timing                                     52        55         3   5.5%
+  gyroscope                                          10        54         3   5.6%
+  private-aggregation                                12        54         4   7.4%
+  svg-aam                                             7        54         0   0.0%
+  ambient-light                                      10        50         3   6.0%
+  focus                                              39        50         4   8.0%
+  clear-site-data                                    13        49         1   2.0%
+  ua-client-hints                                     4        49        17  34.7%
+  remote-playback                                     9        47        12  25.5%
+  generic-sensor                                      3        46         2   4.3%
+  netinfo                                             3        46        17  37.0%
+  audio-output                                       10        45        17  37.8%
+  payment-handler                                    13        44        12  27.3%
+  virtual-keyboard                                    3        43        15  34.9%
+  browsing-topics                                    13        42         7  16.7%
+  is-input-pending                                   12        41        13  31.7%
+  mediacapture-extensions                             5        41         0   0.0%
+  mediacapture-insertable-streams                    17        41         0   0.0%
+  document-picture-in-picture                        22        40         1   2.5%
+  dpub-aam                                            1        39         0   0.0%
+  webrtc-stats                                        8        39         2   5.1%
+  font-access                                        12        38         0   0.0%
+  keyboard-lock                                       7        38        14  36.8%
+  page-visibility                                    11        38        26  68.4%
+  forced-colors-mode                                 13        37        11  29.7%
+  periodic-background-sync                            3        36        10  27.8%
+  secure-contexts                                     8        36         3   8.3%
+  content-index                                       5        35         7  20.0%
+  js-self-profiling                                  17        35         2   5.7%
+  long-animation-frame                               35        35         0   0.0%
+  old-tests                                          15        35        17  48.6%
+  parakeet                                            3        35        13  37.1%
+  badging                                             6        34        17  50.0%
+  video-rvfc                                          8        34        12  35.3%
+  visual-viewport                                    18        34        19  55.9%
+  web-bundle                                         28        32         1   3.1%
+  device-posture                                      5        31        14  45.2%
+  media-playback-quality                              1        30        11  36.7%
+  picture-in-picture                                 13        29         1   3.4%
+  keyboard-map                                        8        27         4  14.8%
+  captured-mouse-events                               4        26         2   7.7%
+  vibration                                           4        26        13  50.0%
+  gpc                                                 7        25        18  72.0%
+  attribution-reporting                              24        24         0   0.0%
+  top-level-storage-access-api                        3        24         1   4.2%
+  mst-content-hint                                    4        23         5  21.7%
+  page-lifecycle                                      5        23        13  56.5%
+  subapps                                             8        23         1   4.3%
+  autoplay-policy-detection                           3        22        14  63.6%
+  device-memory                                       4        22        19  86.4%
+  html-media-capture                                  2        22        14  63.6%
+  input-device-capabilities                           1        22         9  40.9%
+  ecmascript                                          2        21        21 100.0%
+  imagebitmap-renderingcontext                       14        20         0   0.0%
+  measure-memory                                     16        20         4  20.0%
+  webrtc-ice                                          1        20         0   0.0%
+  container-timing                                   19        19         0   0.0%
+  document-policy                                    10        19         3  15.8%
+  proximity                                           4        19         3  15.8%
+  background-sync                                     2        18         8  44.4%
+  installedapp                                        2        18        14  77.8%
+  merchant-validation                                 4        17         1   5.9%
+  private-click-measurement                           1        16        14  87.5%
+  loading                                            51        15         1   6.7%
+  trust-tokens                                        3        15         6  40.0%
+  delegated-ink                                       5        14         0   0.0%
+  webdriver                                           1        14        13  92.9%
+  web-otp                                             1        13         6  46.2%
+  network-error-logging                              12        12         0   0.0%
+  eyedropper                                          2        11         2  18.2%
+  server-timing                                      10        11         1   9.1%
+  contacts                                            1         9         0   0.0%
+  managed                                             2         9         0   0.0%
+  screen-details                                      3         9         0   0.0%
+  webrtc-priority                                     2         9         0   0.0%
+  core-aam                                            1         8         0   0.0%
+  permissions-request                                 2         8         4  50.0%
+  permissions-revoke                                  2         8         4  50.0%
+  shared-storage-selecturl-limit                      7         7         0   0.0%
+  https-upgrades                                      6         6         0   0.0%
+  mediacapture-region                                 1         6         0   0.0%
+  payment-method-basic-card                           4         6         0   0.0%
+  savedata                                            2         6         3  50.0%
+  direct-sockets                                      3         5         0   0.0%
+  mediacapture-handle                                 1         5         0   0.0%
+  timing-entrytypes-registry                          3         5         4  80.0%
+  payment-method-id                                   1         4         0   0.0%
+  window-management                                   4         4         0   0.0%
+  deprecation-reporting                               2         3         2  66.7%
+  graphics-aria                                       1         3         0   0.0%
+  intervention-reporting                              2         3         2  66.7%
+  png                                                 3         3         0   0.0%
+  viewport-segments                                   3         3         0   0.0%
+  contenteditable                                     1         2         0   0.0%
+  nav-tracking-mitigations                            2         2         0   0.0%
+  apng                                                1         1         0   0.0%
+  content-dpr                                         1         1         0   0.0%
+  cpu-performance                                     1         1         0   0.0%
+  density-size-correction                             2         1         0   0.0%
+  hsts                                                1         1         0   0.0%
+  viewport                                            1         1         0   0.0%
+  web-extensions                                      1         1         0   0.0%
+  acid                                                1         0         0   0.0%
+  accessibility                                       1         0         0   0.0%
+
+================================================================================
+5. ALL SUBCATEGORIES (2-level, 50+ cases)
+================================================================================
+
+  Total unique subcategories: 7776
+
+  Subcategory                                              Suites     Cases      Pass  Pass%
+  ------------------------------------------------------- ------- --------- --------- ------
+  encoding/legacy-mb-japanese                                 482   447,723        31   0.0%
+  encoding/legacy-mb-korean                                   435   410,448         4   0.0%
+  encoding/legacy-mb-tchinese                                 283   265,916       126   0.0%
+  editing/run                                                 120    96,622     7,421   7.7%
+  wasm/core                                                   258    81,338    81,310 100.0%
+  html/the-xhtml-syntax                                        13    25,606    25,606 100.0%
+  html/semantics                                            2,103    16,650     4,226  25.4%
+  WebCryptoAPI/generateKey                                    118    13,707     2,750  20.1%
+  css/css-anchor-position                                     237    13,557     7,804  57.6%
+  dom/nodes                                                   308    12,502     9,080  72.6%
+  html/dom                                                    261    11,426     4,233  37.0%
+  editing/other                                               501    10,032        80   0.8%
+  css/css-grid                                                604     9,649     2,498  25.9%
+  html/rendering                                              138     9,060     6,532  72.1%
+  html/syntax                                                 370     8,477     4,487  52.9%
+  css/css-values                                              223     7,775     4,737  60.9%
+  css/css-color                                                56     7,327     1,523  20.8%
+  css/css-fonts                                               157     7,298     4,678  64.1%
+  referrer-policy/gen                                       1,001     7,042       354   5.0%
+  css/css-masking                                              60     6,314     5,904  93.5%
+  css/css-backgrounds                                         120     6,127     5,261  85.9%
+  WebCryptoAPI/import_export                                   40     5,952        52   0.9%
+  css/css-shapes                                              133     5,946     1,893  31.8%
+  css/css-sizing                                              165     5,754     3,603  62.6%
+  css/css-transforms                                          103     5,445     4,813  88.4%
+  dom/ranges                                                   51     5,305     4,729  89.1%
+  css/css-align                                               231     5,205     1,392  26.7%
+  html/canvas                                               3,207     5,088       311   6.1%
+  css/motion                                                   44     4,902     4,653  94.9%
+  quirks/unitless-length                                        6     4,819     4,807  99.8%
+  css/selectors                                               254     4,620       905  19.6%
+  css/css-flexbox                                             344     4,494       844  18.8%
+  css/css-text                                                354     4,475     1,993  44.5%
+  css/cssom                                                   180     3,930       952  24.2%
+  css/css-gaps                                                 70     3,773     2,663  70.6%
+  css/css-images                                               36     3,553     1,041  29.3%
+  css/css-transitions                                         118     3,291       784  23.8%
+  webnn/validation_tests                                      330     3,075         3   0.1%
+  css/filter-effects                                           38     2,937     2,221  75.6%
+  css/css-conditional                                         200     2,863       635  22.2%
+  fetch/api                                                   500     2,819       853  30.3%
+  url/IdnaTestV2.window.html                                    1     2,671       227   8.5%
+  selection/collapse-00.html                                    1     2,655     2,655 100.0%
+  css/CSS2                                                     62     2,501     1,436  57.4%
+  content-security-policy/gen                                 260     2,480     1,120  45.2%
+  html/browsers                                               739     2,388       329  13.8%
+  selection/extend-20.html                                      1     2,376     2,376 100.0%
+  html/webappapis                                             355     2,369     1,035  43.7%
+  custom-elements/registries                                   36     2,274     2,044  89.9%
+  selection/selectAllChildren.html                              1     2,242     2,242 100.0%
+  css/cssom-view                                              200     2,216       597  26.9%
+  webgl/idlharness.any.html                                     1     2,099        11   0.5%
+  quirks/hashless-hex-color                                     3     2,060     2,060 100.0%
+  selection/extend-00.html                                      1     2,024     2,024 100.0%
+  mimesniff/mime-types                                          3     1,940       855  44.1%
+  css/css-ui                                                  114     1,886     1,197  63.5%
+  mathml/relations                                             62     1,781       310  17.4%
+  svg/idlharness.window.html                                    1     1,780        53   3.0%
+  wasm/jsapi                                                  605     1,768     1,147  64.9%
+  fetch/metadata                                               93     1,764        59   3.3%
+  editing/whitespaces                                          26     1,654         0   0.0%
+  selection/addRange-00.html                                    1     1,624     1,624 100.0%
+  selection/addRange-04.html                                    1     1,624     1,624 100.0%
+  selection/addRange-28.html                                    1     1,624     1,624 100.0%
+  selection/addRange-36.html                                    1     1,624     1,624 100.0%
+  css/css-multicol                                             91     1,613     1,314  81.5%
+  service-workers/service-worker                              268     1,548         5   0.3%
+  webaudio/the-audio-api                                      266     1,478       695  47.0%
+  css/css-logical                                              85     1,442       341  23.6%
+  css/css-position                                            100     1,426     1,075  75.4%
+  css/css-borders                                              64     1,414       823  58.2%
+  css/css-typed-om                                            353     1,299        39   3.0%
+  dom/idlharness.window.html?exclude=Node                       1     1,299       891  68.6%
+  css/css-animations                                          111     1,295       444  34.3%
+  selection/addRange-16.html                                    1     1,276     1,276 100.0%
+  selection/addRange-32.html                                    1     1,276     1,276 100.0%
+  css/css-view-transitions                                    132     1,270        38   3.0%
+  css/css-text-decor                                           45     1,244       951  76.4%
+  url/failure.html                                              1     1,211       197  16.3%
+  webaudio/idlharness.https.window.html                         1     1,163        12   1.0%
+  css/mediaqueries                                             31     1,159       313  27.0%
+  css/css-box                                                  83     1,113       738  66.3%
+  webstorage/storage_setitem.window.html                        1     1,106     1,064  96.2%
+  css/css-overflow                                            180     1,009       202  20.0%
+  encoding/api-invalid-label.any.html?1-1000                    1     1,000         0   0.0%
+  encoding/api-invalid-label.any.html?1001-2000                 1     1,000         0   0.0%
+  encoding/api-invalid-label.any.html?2001-3000                 1     1,000         0   0.0%
+  encoding/textdecoder-fatal-single-byte.any.html?1-1000        1     1,000         0   0.0%
+  encoding/textdecoder-fatal-single-byte.any.html?1001-2000       1     1,000         0   0.0%
+  encoding/textdecoder-fatal-single-byte.any.html?2001-3000       1     1,000         0   0.0%
+  encoding/textdecoder-fatal-single-byte.any.html?3001-4000       1     1,000         0   0.0%
+  encoding/textdecoder-fatal-single-byte.any.html?4001-5000       1     1,000         0   0.0%
+  encoding/textdecoder-fatal-single-byte.any.html?6001-7000       1     1,000         0   0.0%
+  encoding/textdecoder-fatal-single-byte.any.html?5001-6000       1     1,000         0   0.0%
+  upgrade-insecure-requests/gen                               196       992       154  15.5%
+  editing/plaintext-only                                       37       989         0   0.0%
+  css/geometry                                                 30       946        39   4.1%
+  css/css-lists                                                35       944       755  80.0%
+  html/infrastructure                                         151       943       213  22.6%
+  mixed-content/gen                                           155       941       569  60.5%
+  selection/addRange-12.html                                    1       928       928 100.0%
+  selection/addRange-24.html                                    1       928       928 100.0%
+  selection/addRange-20.html                                    1       928       928 100.0%
+  scroll-animations/animation-trigger                          43       924       207  22.4%
+  css/css-tables                                              130       916       236  25.8%
+  fledge/tentative                                            189       894         2   0.2%
+  url/url-constructor.any.html?exclude=(file|javascript|mailto)       1       873       229  26.2%
+  url/a-element.html?exclude=(file|javascript|mailto)           1       872         1   0.1%
+  css/css-inline                                               58       850       299  35.2%
+  web-animations/interfaces                                    41       815        39   4.8%
+  shadow-dom/declarative                                       21       808       113  14.0%
+  css/css-properties-values-api                               106       802        33   4.1%
+  dom/events                                                  200       801       324  40.4%
+  css/css-scroll-snap                                         150       784       132  16.8%
+  url/toascii.window.html                                       1       784       136  17.3%
+  css/css-cascade                                              93       775        50   6.5%
+  html/editing                                                211       762        55   7.2%
+  scroll-animations/css                                        80       719       116  16.1%
+  css/css-break                                                47       700       487  69.6%
+  encoding/legacy-mb-schinese                                   6       662         2   0.3%
+  html/cross-origin-opener-policy                             160       645         0   0.0%
+  webnn/idlharness.https.any.html                               1       627       226  36.0%
+  dom/idlharness.window.html?include=Node                       1       613       528  86.1%
+  css/css-pseudo                                               41       565        61  10.8%
+  url/url-setters-a-area.window.html?exclude=(file|javascript|mailto)       1       549        57  10.4%
+  websockets/constructor                                       55       544        29   5.3%
+  css/css-display                                              33       536       128  23.9%
+  custom-elements/reactions                                    57       534        76  14.2%
+  streams/readable-streams                                    181       528        96  18.2%
+  webnn/conformance_tests                                     402       525         0   0.0%
+  cookies/attributes                                            9       524         0   0.0%
+  webrtc/idlharness.https.window.html                           1       515        14   2.7%
+  css/css-variables                                            54       514       120  23.3%
+  css/css-mixins                                               47       505       275  54.5%
+  css/css-contain                                              95       494       178  36.0%
+  html/interaction                                            151       485       167  34.4%
+  accname/name                                                 17       470         0   0.0%
+  html/cross-origin-embedder-policy                           103       434        65  15.0%
+  css/css-syntax                                               44       428        95  22.2%
+  encoding/api-invalid-label.any.html?3001-last                 1       421         0   0.0%
+  wai-aria/role                                                28       418         0   0.0%
+  referrer-policy/4K+1                                        108       416        40   9.6%
+  referrer-policy/4K-1                                        108       416       108  26.0%
+  referrer-policy/4K                                          108       416       108  26.0%
+  web-animations/timing-model                                  27       397        16   4.0%
+  url/url-origin.any.html                                       1       396       254  64.1%
+  url/a-element-origin.html                                     1       395       239  60.5%
+  custom-elements/builtin-coverage.html                         1       390       139  35.6%
+  css/css-writing-modes                                        80       386        43  11.1%
+  svg/types                                                    75       385         0   0.0%
+  bluetooth/bidi                                              155       378        24   6.3%
+  css/fill-stroke                                              10       371       364  98.1%
+  urlpattern/urlpattern.any.html                                1       363         1   0.3%
+  urlpattern/urlpattern.https.any.html                          1       363         1   0.3%
+  css/css-shadow                                               89       362        18   5.0%
+  scroll-animations/scroll-timelines                           29       356         8   2.2%
+  webidl/ecmascript-binding                                    92       353       134  38.0%
+  resource-timing/response-status-code.html                     1       350         0   0.0%
+  wasm/webapi                                                  80       349        10   2.9%
+  shadow-dom/reference-target                                  13       347         0   0.0%
+  streams/piping                                              130       346        27   7.8%
+  streams/writable-streams                                    154       333        38  11.4%
+  streams/readable-byte-streams                               104       326        30   9.2%
+  webxr/idlharness.https.window.html                            1       317        19   6.0%
+  dom/observable                                               52       309         2   0.6%
+  FileAPI/blob                                                 21       307       194  63.2%
+  content-security-policy/embedded-enforcement                 23       304        47  15.5%
+  websockets/interfaces                                       168       289       133  46.0%
+  mathml/presentation-markup                                  110       284         5   1.8%
+  svg/painting                                                 70       283       280  98.9%
+  webusb/idlharness.https.any.html                              1       279        23   8.2%
+  url/url-setters.any.html?exclude=(file|javascript|mailto)       1       275        70  25.5%
+  url/url-setters-stripping.any.html                            1       260        60  23.1%
+  uievents/idlharness.window.html                               1       257       128  49.8%
+  shadow-dom/untriaged                                         54       250       183  73.2%
+  speech-api/idlharness.https.window.html                       1       250        11   4.4%
+  svg/styling                                                  12       247        14   5.7%
+  svg/geometry                                                 36       246       210  85.4%
+  selection/contenteditable                                    10       244        16   6.6%
+  svg/animations                                              245       237         4   1.7%
+  streams/transform-streams                                   111       233        29  12.4%
+  selection/addRange-08.html                                    1       232       232 100.0%
+  selection/addRange-40.html                                    1       232       232 100.0%
+  selection/addRange-44.html                                    1       232       232 100.0%
+  selection/addRange-48.html                                    1       232       232 100.0%
+  selection/addRange-52.html                                    1       232       232 100.0%
+  web-animations/idlharness.window.html                         1       230        52  22.6%
+  streams/idlharness.any.html                                   1       228       104  45.6%
+  speculation-rules/prerender                                 220       223         0   0.0%
+  encoding/textdecoder-labels.any.html                          1       222         0   0.0%
+  input-events/input-events-get-target-ranges-joining-dl-elements.tentative.html?Backspace       1       220         0   0.0%
+  input-events/input-events-get-target-ranges-joining-dl-elements.tentative.html?Delete       1       220         0   0.0%
+  css/css-font-loading                                         20       217        52  24.0%
+  css/css-size-adjust                                           5       215       202  94.0%
+  workers/modules                                              25       213         2   0.9%
+  FileAPI/file                                                 19       212         8   3.8%
+  websockets/stream                                            72       210         0   0.0%
+  speculation-rules/prefetch                                  209       209         0   0.0%
+  pointerevents/pointerevent_fractional_coordinates_untrusted.html       1       208       156  75.0%
+  css/css-content                                               8       206        79  38.3%
+  preload/preload-referrer-policy.html                          1       196         0   0.0%
+  xhr/idlharness.any.html                                       1       196       144  73.5%
+  input-events/input-events-exec-command.html                   1       195        61  31.3%
+  service-workers/cache-storage                                50       191         0   0.0%
+  cookies/prefix                                               11       183        51  27.9%
+  css/css-rhythm                                               17       183        25  13.7%
+  encoding/streams                                             76       182        50  27.5%
+  xml/xslt                                                      5       181         0   0.0%
+  content-security-policy/script-src                           78       180        72  40.0%
+  editing/event.html                                            1       180        14   7.8%
+  IndexedDB/idlharness.any.html                                 1       178        11   6.2%
+  subresource-integrity/signatures                             15       178        84  47.2%
+  selection/extend-40.html                                      1       176       176 100.0%
+  fetch/http-cache                                             50       169        55  32.5%
+  encoding/single-byte-decoder.window.html?TextDecoder          1       168         0   0.0%
+  encoding/single-byte-decoder.window.html?document             1       168         0   0.0%
+  encoding/single-byte-decoder.window.html?XMLHttpRequest       1       168         0   0.0%
+  encoding/textdecoder-fatal-single-byte.any.html?7001-last       1       168         0   0.0%
+  mediacapture-streams/idlharness.https.window.html             1       168        15   8.9%
+  webcodecs/idlharness.https.any.html                           1       168         1   0.6%
+  css/compositing                                              15       167        96  57.5%
+  fetch/data-urls                                               9       167        65  38.9%
+  navigation-timing/idlharness.window.html                      1       161        61  37.9%
+  fullscreen/api                                               58       160        85  53.1%
+  WebCryptoAPI/digest                                           6       159        16  10.1%
+  webidl/idlharness.any.html                                    1       159       146  91.8%
+  css/css-viewport                                             14       158        18  11.4%
+  encoding/unsupported-labels.window.html                       1       158        63  39.9%
+  input-events/input-events-get-target-ranges-deleting-in-list-items.tentative.html?Backspace,ol       1       158         0   0.0%
+  input-events/input-events-get-target-ranges-deleting-in-list-items.tentative.html?Backspace,ul       1       158         0   0.0%
+  input-events/input-events-get-target-ranges-deleting-in-list-items.tentative.html?Delete,ol       1       158         0   0.0%
+  input-events/input-events-get-target-ranges-deleting-in-list-items.tentative.html?Delete,ul       1       158         0   0.0%
+  css/css-color-adjust                                         12       155       106  68.4%
+  fetch/content-type                                            5       155        26  16.8%
+  dom/lists                                                     5       154       148  96.1%
+  fetch/fetch-later                                            47       154         2   1.3%
+  css/css-counter-styles                                       11       152        61  40.1%
+  webxr/layers                                                  8       152         8   5.3%
+  mediacapture-record/MediaRecorder-stop.html?mimeType=video      15       150         0   0.0%
+  fetch/orb                                                    16       149        11   7.4%
+  html/document-isolation-policy                               38       148         2   1.4%
+  media-source/idlharness.window.html                           1       148         7   4.7%
+  pointerevents/idlharness.https.window.html                    1       147        61  41.5%
+  url/a-element.html?include=file                               1       137         1   0.7%
+  url/url-constructor.any.html?include=file                     1       136        35  25.7%
+  js/builtins                                                  33       135       107  79.3%
+  webrtc/protocol                                              40       133         0   0.0%
+  svg/interact                                                 30       130        10   7.7%
+  webvtt/parsing                                               46       129         0   0.0%
+  xhr/send-usp.any.html                                         1       129       129 100.0%
+  css/css-easing                                                8       128        32  25.0%
+  html-aam/names.html                                           1       128         0   0.0%
+  touch-events/idlharness.window.html                           1       128        29  22.7%
+  web-animations/animation-model                               23       128        14  10.9%
+  css/css-will-change                                           5       127         9   7.1%
+  cookies/samesite                                             22       126         6   4.8%
+  webvr/idlharness.https.html                                   1       124        33  26.6%
+  fetch/redirect-navigate                                       2       121         1   0.8%
+  selection/setBaseAndExtent.html                               1       120        96  80.0%
+  user-timing/mark.html                                         1       119       119 100.0%
+  user-timing/measures.html                                     1       119       117  98.3%
+  webtransport/idlharness.https.any.html                        1       119         1   0.8%
+  storage/buckets                                              28       118        17  14.4%
+  webxr/depth-sensing                                          19       118        11   9.3%
+  css/css-color-hdr                                             4       116        77  66.4%
+  selection/addRange-56.html                                    1       116       116 100.0%
+  selection/removeAllRanges.html                                1       116       116 100.0%
+  presentation-api/controlling-ua                              13       115        16  13.9%
+  service-workers/idlharness.https.any.html                     1       115        37  32.2%
+  navigation-api/navigation-methods                           116       113        11   9.7%
+  uievents/mouse                                               21       113         2   1.8%
+  navigation-api/navigate-event                               122       112         6   5.4%
+  selection/idlharness.window.html                              1       112        82  73.2%
+  cookies/name                                                  2       111         0   0.0%
+  encoding/encodeInto.any.html                                  1       111        26  23.4%
+  wai-aria/idlharness.window.html                               1       111         9   8.1%
+  x-frame-options/multiple.html                                 1       110         5   4.5%
+  FileAPI/idlharness.any.html                                   1       108        78  72.2%
+  referrer-policy/generic                                      41       108         1   0.9%
+  trusted-types/trusted-types-event-handlers.html               1       106         6   5.7%
+  webauthn/idlharness.https.window.html                         1       106        60  56.6%
+  url/urlencoded-parser.any.html                                1       105        28  26.7%
+  webvtt/api                                                   25       105        23  21.9%
+  css/css-page                                                 23       103         7   6.8%
+  trusted-types/idlharness.window.html                          1       100        12  12.0%
+  workers/interfaces                                           81        98         0   0.0%
+  WebCryptoAPI/derive_bits_keys                                44        96         2   2.1%
+  credential-management/idlharness.https.window.html            1        96        31  32.3%
+  web-animations/responsive                                    38        96         2   2.1%
+  cookies/value                                                 2        94         0   0.0%
+  content-security-policy/generic                              29        93        38  40.9%
+  encrypted-media/idlharness.https.html                         1        93        25  26.9%
+  connection-allowlist/tentative                               14        92        17  18.5%
+  content-security-policy/securitypolicyviolation              24        92         5   5.4%
+  input-events/input-events-get-target-ranges-forwarddelete.tentative.html       1        91         0   0.0%
+  subresource-integrity/unencoded-digest                       12        90        28  31.1%
+  shadow-dom/focus-navigation                                  45        89         2   2.2%
+  shadow-dom/focus                                             36        89         8   9.0%
+  webmidi/idlharness.https.window.html                          1        89        12  13.5%
+  webrtc-encoded-transform/idlharness.https.window.html?exclude=(SFrameDecrypterStream|SFrameEncrypterStream|SFrameSenderTransform|SFrameReceiverTransform|SFrameTransform.*)       1        89        21  23.6%
+  xhr/formdata                                                 27        89        58  65.2%
+  client-hints/accept-ch-stickiness                            36        88        37  42.0%
+  css/css-scroll-anchoring                                     70        88        13  14.8%
+  content-security-policy/style-src                            42        87        37  42.5%
+  fetch/security                                               11        87        17  19.5%
+  infrastructure/testdriver                                    60        87         0   0.0%
+  streams/transferable                                         18        87         8   9.2%
+  feature-policy/feature-policy-frame-policy-allowed-for-all.https.sub.html       1        86         0   0.0%
+  feature-policy/feature-policy-frame-policy-allowed-for-self.https.sub.html       1        86         0   0.0%
+  input-events/input-events-get-target-ranges-backspace.tentative.html       1        86         0   0.0%
+  permissions-policy/permissions-policy-frame-policy-allowed-for-self.https.sub.html       1        86         0   0.0%
+  css/css-nesting                                              21        85         1   1.2%
+  gamepad/idlharness.window.html                                1        85        34  40.0%
+  infrastructure/server                                        35        84        20  23.8%
+  sanitizer-api/sethtml-tree-construction.tentative.html        1        84         4   4.8%
+  ai/language-model                                            25        83         0   0.0%
+  css/css-scrollbars                                           25        83        17  20.5%
+  webrtc/RTCPeerConnection-addTcpIceCandidate.html              1        83         0   0.0%
+  webxr/hit-test                                               10        83         5   6.0%
+  WebCryptoAPI/idlharness.https.any.html                        1        82        40  48.8%
+  css/css-ruby                                                 19        80        23  28.7%
+  dom/historical.html                                           1        80        80 100.0%
+  encoding/textencoder-constructor-non-utf.any.html             1        79        40  50.6%
+  resource-timing/idlharness.any.html                           1        79         5   6.3%
+  feature-policy/feature-policy-frame-policy-disallowed-for-all.https.sub.html       1        78         0   0.0%
+  permissions-policy/permissions-policy-frame-policy-allowed-for-all.https.sub.html       1        78         0   0.0%
+  permissions-policy/permissions-policy-frame-policy-disallowed-for-all.https.sub.html       1        78         0   0.0%
+  fetch/corb                                                   14        77        31  40.3%
+  preload/subresource-integrity.html                            1        77         0   0.0%
+  url/idlharness.any.html                                       1        77        54  70.1%
+  xhr/overridemimetype-blob.html                                1        77         1   1.3%
+  feature-policy/feature-policy-frame-policy-allowed-for-some.https.sub.html       1        76         0   0.0%
+  input-events/input-events-get-target-ranges-joining-dl-element-and-another-list.tentative.html?Backspace       1        76         0   0.0%
+  input-events/input-events-get-target-ranges-joining-dl-element-and-another-list.tentative.html?Delete       1        76         0   0.0%
+  orientation-event/idlharness.https.window.html                1        76        15  19.7%
+  permissions-policy/permissions-policy-frame-policy-allowed-for-some.https.sub.html       1        76         0   0.0%
+  screen-capture/getdisplaymedia.https.html                     1        76         0   0.0%
+  WebCryptoAPI/encap_decap                                      4        74         0   0.0%
+  css/css-highlight-api                                        18        74        18  24.3%
+  payment-request/idlharness.https.window.html                  1        74         2   2.7%
+  css/css-overscroll-behavior                                  10        73        21  28.8%
+  webhid/idlharness.https.any.html                              1        73        20  27.4%
+  resource-timing/content-type-minimization.html                1        72         0   0.0%
+  css/css-parser-api                                            1        71         4   5.6%
+  custom-elements/adopted-callback.html                         1        71         2   2.8%
+  dom/traversal                                                16        71        34  47.9%
+  file-system-access/showPicker-errors.https.window.html        1        71         0   0.0%
+  referrer-policy/css-integration                              24        71         0   0.0%
+  subresource-integrity/integrity-policy                        7        71        11  15.5%
+  xhr/setrequestheader-bogus-name.htm                           1        71         0   0.0%
+  mediasession/idlharness.window.html                           1        70        14  20.0%
+  trusted-types/TrustedTypePolicyFactory-getAttributeType-event-handler-content-attributes.tentative.html       1        70         0   0.0%
+  FileAPI/idlharness.html                                       1        68        35  51.5%
+  custom-elements/ElementInternals-role.html                    1        68         0   0.0%
+  entries-api/idlharness.window.html                            1        68        18  26.5%
+  geolocation/idlharness.https.window.html                      1        68        13  19.1%
+  preload/preload-error.sub.html                                1        68         2   2.9%
+  selection/textcontrols                                        5        68         2   2.9%
+  content-security-policy/inheritance                          23        67         1   1.5%
+  notifications/idlharness.https.any.html                       1        67         7  10.4%
+  web-nfc/idlharness.https.window.html                          1        67         2   3.0%
+  content-security-policy/nonce-hiding                          7        66        14  21.2%
+  webcodecs/videoFrame-copyTo-rgb.any.html                      1        66         0   0.0%
+  fetch/nosniff                                                 6        65        11  16.9%
+  svg/historical.html                                           1        65        43  66.2%
+  webusb/usbDevice.https.any.html                               1        65         0   0.0%
+  cors/origin.htm                                               1        64         0   0.0%
+  scroll-animations/view-timelines                             38        64         0   0.0%
+  fetch/content-encoding                                       40        63         8  12.7%
+  clipboard-apis/idlharness.https.window.html                   1        62        13  21.0%
+  webrtc/RTCConfiguration-iceServers.html                       1        62         0   0.0%
+  websockets/idlharness.any.html                                1        62        43  69.4%
+  sanitizer-api/sanitizer-config.tentative.html                 1        61         0   0.0%
+  FileAPI/url                                                  15        60        15  25.0%
+  compression/compression-multiple-chunks.any.html              1        60         0   0.0%
+  compression/decompression-split-chunk.any.html                1        60         0   0.0%
+  content-security-policy/reporting                            31        60         8  13.3%
+  domparsing/innerhtml-mxss.sub.html                            1        60        60 100.0%
+  selection/deleteFromDocument.html                             1        60         1   1.7%
+  workers/constructors                                         34        60         1   1.7%
+  dom/abort                                                    28        59        11  18.6%
+  html-aam/roles.html                                           1        59         0   0.0%
+  mediacapture-record/idlharness.window.html                    1        59         2   3.4%
+  push-api/idlharness.https.any.html                            1        59        17  28.8%
+  encrypted-media/clearkey-mp4-requestmediakeysystemaccess.https.html       1        58         0   0.0%
+  media-source/dedicated-worker                                 7        58         0   0.0%
+  navigation-timing/test-timing-attributes-order.html           1        58        39  67.2%
+  performance-timeline/idlharness.any.html                      1        58        38  65.5%
+  preload/preload-resource-match.https.html                     1        58         0   0.0%
+  encoding/idlharness.any.html                                  1        57        37  64.9%
+  selection/collapseToStartEnd.html                             1        57        57 100.0%
+  serial/idlharness.https.any.html                              1        57        21  36.8%
+  user-timing/clearMarks.html                                   1        57        57 100.0%
+  user-timing/clearMeasures.html                                1        57        55  96.5%
+  FileAPI/reading-data-section                                 24        56        21  37.5%
+  WebCryptoAPI/sign_verify                                     18        55         4   7.3%
+  fetch/cross-origin-resource-policy                           16        55        23  41.8%
+  media-source/mediasource-is-type-supported.html               1        55         0   0.0%
+  webxr/dom-overlay                                             4        55        33  60.0%
+  ai/rewriter                                                  11        54         0   0.0%
+  cookiestore/cookieStore_set_arguments.https.any.html          1        54         0   0.0%
+  fetch/range                                                  13        54         4   7.4%
+  webmessaging/broadcastchannel                                14        54         0   0.0%
+  webxr/anchors                                                 7        54        12  22.2%
+  ai/writer                                                    11        53         0   0.0%
+  dom/collections                                              10        53        17  32.1%
+  html/obsolete                                                14        53         9  17.0%
+  close-watcher/user-activation                                52        52         0   0.0%
+  cookiestore/idlharness.https.any.html                         1        52        17  32.7%
+  quirks/percentage-height-calculation.html                     1        52         0   0.0%
+  webrtc/RTCPeerConnection-createDataChannel.html               1        52         0   0.0%
+  compat/css-style-declaration-alias-enumeration.html           1        51         0   0.0%
+  screen-capture/getdisplaymedia-capture-controller.https.window.html       1        51         0   0.0%
+  webcodecs/audio-encoder-config.https.any.html                 1        51         0   0.0%
+  ai/summarizer                                                11        50         0   0.0%
+  css/css-exclusions                                            8        50         1   2.0%
+  custom-elements/ElementInternals-accessibility.html           1        50         0   0.0%
+  intersection-observer/idlharness.window.html                  1        50        24  48.0%
+  webcodecs/videoFrame-construction.any.html                    1        50         0   0.0%
+  xhr/responsetype.any.html                                     1        50         9  18.0%
+
+================================================================================
+6. ALL CSS SUBCATEGORIES
+================================================================================
+
+  Total CSS subcategories: 80
+
+  CSS Subcat                                                  Cases      Pass  Pass%
+  ------------------------------------------------------- --------- --------- ------
+  css/css-anchor-position                                    13,557     7,804  57.6%
+  css/css-grid                                                9,649     2,498  25.9%
+  css/css-values                                              7,775     4,737  60.9%
+  css/css-color                                               7,327     1,523  20.8%
+  css/css-fonts                                               7,298     4,678  64.1%
+  css/css-masking                                             6,314     5,904  93.5%
+  css/css-backgrounds                                         6,127     5,261  85.9%
+  css/css-shapes                                              5,946     1,893  31.8%
+  css/css-sizing                                              5,754     3,603  62.6%
+  css/css-transforms                                          5,445     4,813  88.4%
+  css/css-align                                               5,205     1,392  26.7%
+  css/motion                                                  4,902     4,653  94.9%
+  css/selectors                                               4,620       905  19.6%
+  css/css-flexbox                                             4,494       844  18.8%
+  css/css-text                                                4,475     1,993  44.5%
+  css/cssom                                                   3,930       952  24.2%
+  css/css-gaps                                                3,773     2,663  70.6%
+  css/css-images                                              3,553     1,041  29.3%
+  css/css-transitions                                         3,291       784  23.8%
+  css/filter-effects                                          2,937     2,221  75.6%
+  css/css-conditional                                         2,863       635  22.2%
+  css/CSS2                                                    2,501     1,436  57.4%
+  css/cssom-view                                              2,216       597  26.9%
+  css/css-ui                                                  1,886     1,197  63.5%
+  css/css-multicol                                            1,613     1,314  81.5%
+  css/css-logical                                             1,442       341  23.6%
+  css/css-position                                            1,426     1,075  75.4%
+  css/css-borders                                             1,414       823  58.2%
+  css/css-typed-om                                            1,299        39   3.0%
+  css/css-animations                                          1,295       444  34.3%
+  css/css-view-transitions                                    1,270        38   3.0%
+  css/css-text-decor                                          1,244       951  76.4%
+  css/mediaqueries                                            1,159       313  27.0%
+  css/css-box                                                 1,113       738  66.3%
+  css/css-overflow                                            1,009       202  20.0%
+  css/geometry                                                  946        39   4.1%
+  css/css-lists                                                 944       755  80.0%
+  css/css-tables                                                916       236  25.8%
+  css/css-inline                                                850       299  35.2%
+  css/css-properties-values-api                                 802        33   4.1%
+  css/css-scroll-snap                                           784       132  16.8%
+  css/css-cascade                                               775        50   6.5%
+  css/css-break                                                 700       487  69.6%
+  css/css-pseudo                                                565        61  10.8%
+  css/css-display                                               536       128  23.9%
+  css/css-variables                                             514       120  23.3%
+  css/css-mixins                                                505       275  54.5%
+  css/css-contain                                               494       178  36.0%
+  css/css-syntax                                                428        95  22.2%
+  css/css-writing-modes                                         386        43  11.1%
+  css/fill-stroke                                               371       364  98.1%
+  css/css-shadow                                                362        18   5.0%
+  css/css-font-loading                                          217        52  24.0%
+  css/css-size-adjust                                           215       202  94.0%
+  css/css-content                                               206        79  38.3%
+  css/css-rhythm                                                183        25  13.7%
+  css/compositing                                               167        96  57.5%
+  css/css-viewport                                              158        18  11.4%
+  css/css-color-adjust                                          155       106  68.4%
+  css/css-counter-styles                                        152        61  40.1%
+  css/css-easing                                                128        32  25.0%
+  css/css-will-change                                           127         9   7.1%
+  css/css-color-hdr                                             116        77  66.4%
+  css/css-page                                                  103         7   6.8%
+  css/css-scroll-anchoring                                       88        13  14.8%
+  css/css-nesting                                                85         1   1.2%
+  css/css-scrollbars                                             83        17  20.5%
+  css/css-ruby                                                   80        23  28.7%
+  css/css-highlight-api                                          74        18  24.3%
+  css/css-overscroll-behavior                                    73        21  28.8%
+  css/css-parser-api                                             71         4   5.6%
+  css/css-exclusions                                             50         1   2.0%
+  css/css-env                                                    42        20  47.6%
+  css/css-paint-api                                              21        18  85.7%
+  css/css-forced-color-adjust                                    14         3  21.4%
+  css/css-layout-api                                             13         4  30.8%
+  css/css-image-animation                                         5         0   0.0%
+  css/css-device-adapt                                            4         3  75.0%
+  css/fetching                                                    4         0   0.0%
+  css/css-forms                                                   1         0   0.0%
+
+================================================================================
+7. VALUE DISTRIBUTIONS
+================================================================================
+
+  'pass' field values:
+    False             33,487
+    True               3,370
+
+  'crash' field values:
+    False             36,854
+    True                   3
+
+  'elapsed' field (nanoseconds) distribution:
+    min:                  0
+    p25:         33,894,013
+    median:      83,839,894
+    p75:      5,016,038,408
+    p95:      5,050,600,347
+    p99:      5,127,355,332
+    max:     10,002,263,610
+    >= 5s:            9,273
+
+================================================================================
+8. ANOMALIES & EDGE CASES
+================================================================================
+
+  Suites marked pass=true but have failing cases: 0
+  Suites marked pass=false but all cases pass:    0
+
+  Unexpected fields found:
+    'message' in 791 entries
+  No unexpected fields found at case level.
+
+  Passing cases that have a message field: 0
+  Failing cases with no message:           27,173
+
+================================================================================
+9. PATH DEPTH ANALYSIS
+================================================================================
+
+  Path depth distribution (number of / segments):
+    depth 2:   7,270 suites
+    depth 3:  10,422 suites
+    depth 4:   8,784 suites
+    depth 5:   8,518 suites
+    depth 6:   1,490 suites
+    depth 7:     279 suites
+    depth 8:      94 suites
